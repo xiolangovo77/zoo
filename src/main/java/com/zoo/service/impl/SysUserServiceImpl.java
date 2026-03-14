@@ -4,23 +4,32 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.zoo.mapper.SysUserMapper;
 import com.zoo.model.dto.SysUserDTO;
+import com.zoo.model.dto.SysUserLoginDTO;
 import com.zoo.model.dto.SysUserQueryDTO;
 import com.zoo.model.entity.SysUser;
+import com.zoo.model.vo.LoginVO;
 import com.zoo.model.vo.SysUserVO;
+import com.zoo.properties.JwtProperties;
 import com.zoo.result.PageResult;
 import com.zoo.service.SysUserService;
+import com.zoo.utils.JwtUtil;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class SysUserServiceImpl implements SysUserService {
 
     @Resource
     private SysUserMapper sysUserMapper;
+
+    @Resource
+    private JwtProperties jwtProperties;
 
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
@@ -80,6 +89,36 @@ public class SysUserServiceImpl implements SysUserService {
         List<SysUser> list = sysUserMapper.list(condition);
         PageInfo<SysUser> page = new PageInfo<>(list);
         return new PageResult(page.getTotal(), page.getList());
+    }
+
+    @Override
+    public LoginVO login(SysUserLoginDTO loginDTO) {
+        // 1. 根据用户名查询用户
+        SysUser sysUser = sysUserMapper.selectByUsername(loginDTO.getUsername());
+        if (sysUser == null || sysUser.getIsDeleted() != null && sysUser.getIsDeleted() == 1) {
+            throw new RuntimeException("账号不存在");
+        }
+        // 2. 校验账号状态
+        if (sysUser.getStatus() == null || sysUser.getStatus() != 1) {
+            throw new RuntimeException("账号已停用");
+        }
+        // 3. 校验密码
+        boolean match = passwordEncoder.matches(loginDTO.getPassword(), sysUser.getPassword());
+        if (!match) {
+            throw new RuntimeException("账号或密码错误");
+        }
+        // 4. 生成 JWT，claims 中放入管理员 ID
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("empId", sysUser.getId());
+        String token = JwtUtil.createJWT(jwtProperties.getAdminSecretKey(), jwtProperties.getAdminTtl(), claims);
+
+        // 5. 组装返回对象
+        LoginVO vo = new LoginVO();
+        vo.setId(sysUser.getId());
+        vo.setUsername(sysUser.getUsername());
+        vo.setRealName(sysUser.getRealName());
+        vo.setToken(token);
+        return vo;
     }
 }
 

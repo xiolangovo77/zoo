@@ -1,7 +1,9 @@
 package com.zoo.service;
 
 import com.zoo.model.dto.SysUserDTO;
+import com.zoo.model.dto.SysUserLoginDTO;
 import com.zoo.model.dto.SysUserQueryDTO;
+import com.zoo.model.vo.LoginVO;
 import com.zoo.model.vo.SysUserVO;
 import com.zoo.result.PageResult;
 
@@ -41,5 +43,10 @@ public interface SysUserService {
      * 分页查询账号列表
      */
     PageResult pageQuery(SysUserQueryDTO queryDTO);
+
+    /**
+     * 管理员登录，返回登录信息和 token
+     */
+    LoginVO login(SysUserLoginDTO loginDTO);
 }
 

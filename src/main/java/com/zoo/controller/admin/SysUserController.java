@@ -1,7 +1,9 @@
 package com.zoo.controller.admin;
 
 import com.zoo.model.dto.SysUserDTO;
+import com.zoo.model.dto.SysUserLoginDTO;
 import com.zoo.model.dto.SysUserQueryDTO;
+import com.zoo.model.vo.LoginVO;
 import com.zoo.model.vo.SysUserVO;
 import com.zoo.result.PageResult;
 import com.zoo.result.Result;
@@ -75,6 +77,22 @@ public class SysUserController {
         log.info("管理员账号分页查询参数：{}", queryDTO);
         PageResult result = sysUserService.pageQuery(queryDTO);
         return Result.success(result);
+    }
+
+    @Operation(summary = "管理员登录")
+    @PostMapping("/login")
+    public Result<LoginVO> login(@RequestBody SysUserLoginDTO loginDTO) {
+        log.info("管理员登录：{}", loginDTO.getUsername());
+        LoginVO vo = sysUserService.login(loginDTO);
+        return Result.success(vo);
+    }
+
+    @Operation(summary = "管理员退出登录")
+    @PostMapping("/loginout")
+    public Result logout() {
+        // 目前采用前端删除 token 的方式退出，后续如需黑名单可以在此扩展
+        log.info("管理员退出登录");
+        return Result.success();
     }
 }
 
