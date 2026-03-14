@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zoo.mapper.AnimalMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO animal (name, species, zone_id, status, feeding_time, description, image_url, create_time, update_time)
+        VALUES (#{name}, #{species}, #{zoneId}, #{status}, #{feedingTime}, #{description}, #{imageUrl}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="deleteById">
+        UPDATE animal SET is_deleted = 1 WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.zoo.model.entity.Animal">
+        SELECT * FROM animal WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <update id="update">
+        UPDATE animal
+        <set>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="species != null and species != ''">species = #{species},</if>
+            <if test="zoneId != null">zone_id = #{zoneId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="feedingTime != null and feedingTime != ''">feeding_time = #{feedingTime},</if>
+            <if test="description != null and description != ''">description = #{description},</if>
+            <if test="imageUrl != null and imageUrl != ''">image_url = #{imageUrl},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        WHERE id = #{id} AND is_deleted = 0
+    </update>
+
+    <select id="list" resultType="com.zoo.model.entity.Animal">
+        SELECT * FROM animal
+        WHERE is_deleted = 0
+        <if test="name != null and name != ''">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="species != null and species != ''">
+            AND species LIKE CONCAT('%', #{species}, '%')
+        </if>
+        <if test="zoneId != null">
+            AND zone_id = #{zoneId}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>
+
