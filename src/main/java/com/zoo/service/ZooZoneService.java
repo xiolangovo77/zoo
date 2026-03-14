@@ -7,6 +7,8 @@ import com.zoo.model.entity.ZooZone;
 import com.zoo.model.vo.ZooZoneVO;
 import com.zoo.result.PageResult;
 
+import java.util.List;
+
 public interface ZooZoneService {
 
     /**
@@ -33,4 +35,11 @@ public interface ZooZoneService {
      * 分页查询
      */
     PageResult pageQuery(ZooZoneQueryDTO queryDTO);
+
+    /**
+     * 获取全部区域
+     */
+    List<ZooZone> list();
+
+
 }

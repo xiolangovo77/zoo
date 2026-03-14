@@ -15,6 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Tag(name = "园区区域管理")
 @RestController
 @RequestMapping("/admin/zoozone")
@@ -62,5 +64,15 @@ public class ZooZoneController {
         log.info("分页查询参数：{}", zooZoneQueryDTO);
         PageResult result=zooZoneService.pageQuery(zooZoneQueryDTO);
         return Result.success(result);
+    }
+
+    /**
+     * 获取全部区域
+     */
+    @Operation(summary = "获取全部区域")
+    @GetMapping("/list")
+    public Result<List<ZooZone>> list() {
+        log.info("获取全部区域");
+        return Result.success(zooZoneService.list());
     }
 }

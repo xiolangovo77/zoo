@@ -26,5 +26,5 @@ public interface ZooZoneMapper {
     void update(ZooZone zooZone);
 
     // 条件列表查询（配合 PageHelper 实现分页）
-    List<ZooZone> list(ZooZoneQueryDTO queryDTO);
+    List<ZooZone> list(ZooZone zooZone);
 }
