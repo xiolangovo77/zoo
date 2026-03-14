@@ -35,6 +35,17 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     }
 
     /**
+     * 【新增】ai分组
+     */
+    @Bean
+    public GroupedOpenApi aiApi() {
+        return GroupedOpenApi.builder()
+                .group("ai接口")
+                .packagesToScan("com.zoo.controller.ai")
+                .build();
+    }
+
+    /**
      * 【新增】用户端分组
      */
     @Bean
