@@ -32,6 +32,8 @@ logging:
         controller: info
 
 zoo:
+  tencent-map:
+    key: ${zoo.tencent-map.key}
   alioss:
     endpoint: ${zoo.alioss.endpoint}
     access-key-id: ${zoo.alioss.access-key-id}

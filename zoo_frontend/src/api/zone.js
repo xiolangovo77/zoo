@@ -23,3 +23,8 @@ export function updateZone(data) {
 export function deleteZone(id) {
   return request({ url: `/admin/zoozone/${id}`, method: 'delete' })
 }
+
+/** 地图地点关键词搜索（走后端代理，避免 CORS） */
+export function mapSuggestion(params) {
+  return request({ url: '/admin/common/map/suggestion', method: 'get', params })
+}

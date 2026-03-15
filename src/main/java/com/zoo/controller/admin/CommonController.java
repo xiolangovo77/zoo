@@ -7,12 +7,22 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.io.IOException;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -21,8 +31,16 @@ import java.util.UUID;
 @RequestMapping("/admin/common")
 public class CommonController {
 
+    private static final String TENCENT_SUGGESTION_URL = "https://apis.map.qq.com/ws/place/v1/suggestion";
+
     @Autowired
     private AliOssUtil aliOssUtil;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Value("${zoo.tencent-map.key:}")
+    private String tencentMapKey;
 
     /**
      * 文件上传
@@ -47,5 +65,36 @@ public class CommonController {
             log.error("文件上传失败：{}",e);
         }
         return Result.error("文件上传失败");
+    }
+
+    /**
+     * 腾讯地图地点关键词搜索（后端代理，避免前端 CORS）
+     */
+    @GetMapping("/map/suggestion")
+    @Operation(summary = "地图地点关键词搜索")
+    public Result<Map> mapSuggestion(
+            @RequestParam String keyword,
+            @RequestParam(required = false, defaultValue = "全国") String region) {
+        if (tencentMapKey == null || tencentMapKey.isEmpty()) {
+            log.warn("腾讯地图 key 未配置");
+            return Result.error("地图服务未配置");
+        }
+        try {
+            String url = TENCENT_SUGGESTION_URL + "?keyword=" + URLEncoder.encode(keyword, StandardCharsets.UTF_8)
+                    + "&region=" + URLEncoder.encode(region, StandardCharsets.UTF_8)
+                    + "&key=" + URLEncoder.encode(tencentMapKey, StandardCharsets.UTF_8);
+            var client = java.net.http.HttpClient.newHttpClient();
+            var request = java.net.http.HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .GET()
+                    .build();
+            var response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            String body = response.body();
+            Map<String, Object> parsed = objectMapper.readValue(body, new TypeReference<Map<String, Object>>() {});
+            return Result.success(parsed);
+        } catch (Exception e) {
+            log.error("地图地点搜索失败: {}", e.getMessage());
+            return Result.error("搜索失败: " + e.getMessage());
+        }
     }
 }
