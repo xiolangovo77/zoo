@@ -29,6 +29,10 @@ const mapReady = ref(false)
 const mapLoadError = ref(null)
 const mapSearchKeyword = ref('')
 const mapSearchLoading = ref(false)
+// 地图右键菜单：获取经纬度
+const showContextMenu = ref(false)
+const contextMenuPosition = ref({ x: 0, y: 0 })
+const contextMenuLatLng = ref({ lat: null, lng: null })
 // 使用内联 SVG 避免外链图片加载失败（原腾讯 demo 图可能失效）
 const DEFAULT_MARKER_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 36'%3E%3Cpath fill='%23209eeb' stroke='%23fff' stroke-width='1.5' d='M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0zm0 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3C/svg%3E"
 let zonesMarkerLayer = null
@@ -192,10 +196,14 @@ function escapeHtml(str) {
   return div.innerHTML
 }
 
+const SELECTED_MARKER_ID = 'selected'
+
 function drawSelectedMarker(lng, lat) {
   if (!mapInstance.value || !window.TMap) return
   const TMap = window.TMap
   const pos = new TMap.LatLng(lat, lng)
+  // 每次使用新 id 强制 SDK 刷新标点位置，避免同 id 时位置不更新
+  const geometry = { id: `${SELECTED_MARKER_ID}-${Date.now()}`, styleId: 'selected', position: pos }
   if (!selectedMarkerLayer) {
     selectedMarkerLayer = new TMap.MultiMarker({
       map: mapInstance.value,
@@ -207,10 +215,11 @@ function drawSelectedMarker(lng, lat) {
           src: DEFAULT_MARKER_ICON,
         }),
       },
-      geometries: [{ id: 'selected', styleId: 'selected', position: pos }],
+      geometries: [geometry],
     })
   } else {
-    selectedMarkerLayer.updateGeometries([{ id: 'selected', styleId: 'selected', position: pos }])
+    selectedMarkerLayer.setGeometries([])
+    selectedMarkerLayer.setGeometries([geometry])
   }
 }
 
@@ -301,8 +310,9 @@ function refreshMapMarkers() {
     const o = editOriginal.value
     drawOriginalEditMarker(Number(o.longitude), Number(o.latitude), o.zoneName)
   }
-  if (form.longitude != null && form.latitude != null)
+  if (form.longitude != null && form.latitude != null) {
     drawSelectedMarker(Number(form.longitude), Number(form.latitude))
+  }
 }
 
 async function initMap() {
@@ -398,13 +408,7 @@ async function onSave() {
       await createZone(payload)
       ElMessage.success('新增成功')
     }
-    await loadList()
-    await loadZoneListForMap()
-    await nextTick()
-    assignForm(null)
-    editOriginal.value = null
-    refreshMapMarkers()
-    fitMapToAllZones()
+    window.location.reload()
   } catch (e) {
     ElMessage.error(e?.message || '保存失败')
   } finally {
@@ -418,20 +422,59 @@ function onCancelEdit() {
   refreshMapMarkers()
 }
 
+// 右键菜单：获取经纬度（编辑模式更新当前表单；普通模式更新表单后用户输入区域名称可保存）
+function onContextMenuGetLatLng() {
+  const { lat, lng } = contextMenuLatLng.value
+  if (lat == null || lng == null) return
+  const latRounded = Math.round(lat * 1e6) / 1e6
+  const lngRounded = Math.round(lng * 1e6) / 1e6
+  form.latitude = latRounded
+  form.longitude = lngRounded
+  closeContextMenu()
+  // 先移除旧蓝色标点图层再新建，确保第二次点击时标点移动到新位置
+  if (selectedMarkerLayer) {
+    try {
+      if (typeof selectedMarkerLayer.setMap === 'function') {
+        selectedMarkerLayer.setMap(null)
+      } else {
+        selectedMarkerLayer.setGeometries([])
+      }
+    } catch (_) {}
+    selectedMarkerLayer = null
+  }
+  nextTick(() => {
+    drawSelectedMarker(lngRounded, latRounded)
+  })
+  ElMessage.success('已更新经纬度')
+}
+
+function closeContextMenu() {
+  showContextMenu.value = false
+}
+
+// 地图空白处右键：显示“获取经纬度”菜单（用容器坐标转经纬度，因 GL 版无 rightclick 事件）
+function onMapContextMenu(ev) {
+  if (!mapInstance.value || !mapContainerRef.value) return
+  const rect = mapContainerRef.value.getBoundingClientRect()
+  const x = ev.clientX - rect.left
+  const y = ev.clientY - rect.top
+  const TMap = window.TMap
+  if (!TMap) return
+  const point = new TMap.Point(x, y)
+  const latLng = mapInstance.value.unprojectFromContainer(point)
+  if (!latLng) return
+  const lat = latLng.getLat()
+  const lng = latLng.getLng()
+  contextMenuLatLng.value = { lat, lng }
+  contextMenuPosition.value = { x: ev.clientX, y: ev.clientY }
+  showContextMenu.value = true
+}
+
 async function onDelete(row) {
   await ElMessageBox.confirm('确定删除该区域？', '提示', { type: 'warning' }).catch(() => {})
   try {
     await deleteZone(row.id)
-    ElMessage.success('删除成功')
-    await loadZoneListForMap()
-    await nextTick()
-    if (form.id === row.id) {
-      assignForm(null)
-      editOriginal.value = null
-    }
-    refreshMapMarkers()
-    fitMapToAllZones()
-    loadList()
+    window.location.reload()
   } catch (e) {
     ElMessage.error(e?.message || '删除失败')
   }
@@ -512,9 +555,30 @@ onUnmounted(() => {
             <el-button type="primary" :loading="mapSearchLoading" @click="onMapSearch">搜索定位</el-button>
           </div>
           <div class="map-wrap">
-            <div ref="mapContainerRef" id="tmap-zone-container" class="map-container" />
+            <div
+              ref="mapContainerRef"
+              id="tmap-zone-container"
+              class="map-container"
+              @contextmenu.prevent="onMapContextMenu"
+            />
             <div v-if="!mapReady" class="map-mask">{{ mapLoadError || '地图加载中...' }}</div>
           </div>
+          <!-- 地图右键菜单：获取经纬度 -->
+          <Teleport to="body">
+            <div
+              v-if="showContextMenu"
+              class="map-context-menu-overlay"
+              @click="closeContextMenu"
+            >
+              <div
+                class="map-context-menu"
+                :style="{ left: contextMenuPosition.x + 'px', top: contextMenuPosition.y + 'px' }"
+                @click.stop
+              >
+                <div class="map-context-menu-item" @click="onContextMenuGetLatLng">获取经纬度</div>
+              </div>
+            </div>
+          </Teleport>
           <div v-loading="formLoading" class="form-wrap">
             <el-form ref="formRef" :model="form" label-width="90px" class="form">
               <el-form-item label="区域名称" prop="zoneName" required>
@@ -609,5 +673,31 @@ onUnmounted(() => {
 }
 .form {
   max-width: 420px;
+}
+
+/* 地图右键菜单 */
+.map-context-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+.map-context-menu {
+  position: fixed;
+  min-width: 120px;
+  padding: 4px 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  transform: translate(4px, 4px);
+}
+.map-context-menu-item {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #303133;
+  cursor: pointer;
+}
+.map-context-menu-item:hover {
+  background: #f5f7fa;
+  color: #409eff;
 }
 </style>
