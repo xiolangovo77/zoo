@@ -117,6 +117,7 @@ public class SysUserServiceImpl implements SysUserService {
         vo.setId(sysUser.getId());
         vo.setUsername(sysUser.getUsername());
         vo.setRealName(sysUser.getRealName());
+        vo.setAvatarUrl(sysUser.getAvatarUrl());
         vo.setToken(token);
         return vo;
     }

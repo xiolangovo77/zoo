@@ -10,6 +10,9 @@ public class LoginVO {
     @Schema(description = "管理员 ID")
     private Long id;
 
+    @Schema(description = "头像 URL")
+    private String avatarUrl;
+
     @Schema(description = "登录账号")
     private String username;
 
