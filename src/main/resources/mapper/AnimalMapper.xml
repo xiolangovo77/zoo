@@ -48,6 +48,28 @@
         ORDER BY create_time DESC
     </select>
 
+    <select id="listWithZooZoneName" resultType="com.zoo.model.vo.AnimalVO">
+        SELECT a.id, a.name, a.species, a.zone_id AS zoneId, a.status, a.feeding_time AS feedingTime,
+               a.description, a.image_url AS imageUrl, a.create_time AS createTime, a.update_time AS updateTime,
+               z.zone_name AS zooZoneName
+        FROM animal a
+        LEFT JOIN zoo_zone z ON a.zone_id = z.id AND z.is_deleted = 0
+        WHERE a.is_deleted = 0
+        <if test="name != null and name != ''">
+            AND a.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="species != null and species != ''">
+            AND a.species LIKE CONCAT('%', #{species}, '%')
+        </if>
+        <if test="zoneId != null">
+            AND a.zone_id = #{zoneId}
+        </if>
+        <if test="status != null">
+            AND a.status = #{status}
+        </if>
+        ORDER BY a.create_time DESC
+    </select>
+
     <select id="countByZoneId" resultType="int">
         SELECT COUNT(*) FROM animal WHERE zone_id = #{zoneId} AND is_deleted = 0
     </select>

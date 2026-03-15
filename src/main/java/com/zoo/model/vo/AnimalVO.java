@@ -21,6 +21,9 @@ public class AnimalVO {
     @Schema(description = "所在区域 ID (逻辑关联 zoo_zone 表)")
     private Integer zoneId;
 
+    @Schema(description = "所在区域名称 (来自 zoo_zone.zone_name，列表多表查询用)")
+    private String zooZoneName;
+
     @Schema(description = "状态：1-正常展出, 0-休息/闭馆")
     private Integer status;
 

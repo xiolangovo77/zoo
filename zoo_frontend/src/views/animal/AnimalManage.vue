@@ -242,7 +242,7 @@ onMounted(() => {
           <el-table :data="list" v-loading="loading" stripe height="calc(100vh - 280px)">
             <el-table-column prop="name" label="名称" min-width="90" />
             <el-table-column prop="species" label="科属" min-width="100" show-overflow-tooltip />
-            <el-table-column prop="zoneId" label="区域ID" width="80" />
+            <el-table-column prop="zooZoneName" label="区域" min-width="100" show-overflow-tooltip />
             <el-table-column prop="status" label="状态" width="90">
               <template #default="{ row }">
                 {{ row.status === 1 ? '正常展出' : '休息/闭馆' }}

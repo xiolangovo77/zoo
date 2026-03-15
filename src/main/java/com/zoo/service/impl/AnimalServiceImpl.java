@@ -64,15 +64,15 @@ public class AnimalServiceImpl implements AnimalService {
     }
 
     /**
-     * 分页查询动物
+     * 分页查询动物（返回 AnimalVO 列表，含区域名称）
      */
     @Override
     public PageResult pageQuery(AnimalQueryDTO queryDTO) {
         PageHelper.startPage(queryDTO.getPageNum(), queryDTO.getPageSize());
         Animal condition = new Animal();
         BeanUtils.copyProperties(queryDTO, condition);
-        List<Animal> list = animalMapper.list(condition);
-        PageInfo<Animal> page = new PageInfo<>(list);
+        List<AnimalVO> list = animalMapper.listWithZooZoneName(condition);
+        PageInfo<AnimalVO> page = new PageInfo<>(list);
         return new PageResult(page.getTotal(), page.getList());
     }
 }
