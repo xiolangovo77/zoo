@@ -521,8 +521,8 @@ onUnmounted(() => {
           </div>
           <el-table :data="list" v-loading="loading" stripe height="calc(100vh - 280px)">
             <el-table-column prop="zoneName" label="区域名称" min-width="120" />
-            <el-table-column prop="longitude" label="经度" width="100" />
-            <el-table-column prop="latitude" label="纬度" width="100" />
+            <el-table-column prop="longitude" label="经度" min-width="120" class-name="col-no-wrap" />
+            <el-table-column prop="latitude" label="纬度" min-width="120" class-name="col-no-wrap" />
             <el-table-column label="操作" width="140" fixed="right">
               <template #default="{ row }">
                 <el-button type="primary" link size="small" @click="onEdit(row)">编辑</el-button>
@@ -677,6 +677,11 @@ onUnmounted(() => {
 }
 .form {
   max-width: 420px;
+}
+
+/* 经度/纬度列不换行 */
+:deep(.col-no-wrap) {
+  white-space: nowrap;
 }
 
 /* 地图右键菜单 */

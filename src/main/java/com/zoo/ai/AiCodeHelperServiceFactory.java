@@ -18,12 +18,15 @@ public class AiCodeHelperServiceFactory {
     @Resource
     private StreamingChatModel qwenStreamingChatModel;
 
+    @Resource
+    private ContentRetriever contentRetriever;
+
     @Bean
     public AiCodeHelperService aiCodeHelperService() {
-        AiCodeHelperService aiCodeHelperService = AiServices.builder(AiCodeHelperService.class)
+        return AiServices.builder(AiCodeHelperService.class)
                 .chatModel(qwenChatModel)
                 .streamingChatModel(qwenStreamingChatModel)
+                .contentRetriever(contentRetriever)
                 .build();
-        return aiCodeHelperService;
     }
 }

@@ -87,12 +87,13 @@ async function onSave() {
   await formRef.value?.validate().catch(() => {})
   saveLoading.value = true
   try {
-    const payload = { title: form.title, content: form.content, docType: form.docType, syncStatus: form.syncStatus }
+    const payload = { title: form.title, content: form.content, docType: form.docType }
     if (form.id) {
       payload.id = form.id
       await updateKnowledge(payload)
       ElMessage.success('修改成功')
     } else {
+      payload.syncStatus = 0
       await createKnowledge(payload)
       ElMessage.success('新增成功')
     }
@@ -191,9 +192,7 @@ onMounted(loadList)
                 </el-select>
               </el-form-item>
               <el-form-item label="同步状态" prop="syncStatus">
-                <el-radio-group v-model="form.syncStatus">
-                  <el-radio v-for="s in syncOptions" :key="s.value" :value="s.value">{{ s.label }}</el-radio>
-                </el-radio-group>
+                <span class="sync-status-readonly">{{ form.syncStatus === 1 ? '已同步' : '未同步' }}</span>
               </el-form-item>
               <el-form-item label="内容" prop="content">
                 <el-input v-model="form.content" type="textarea" :rows="12" placeholder="具体的规则或通知文本" />
@@ -248,5 +247,8 @@ onMounted(loadList)
 }
 .form {
   max-width: 520px;
+}
+.sync-status-readonly {
+  color: var(--el-text-color-regular);
 }
 </style>

@@ -32,6 +32,13 @@ logging:
         controller: info
 
 zoo:
+  # Qdrant 向量库（RAG），vector-size 需与 embedding 模型一致（text-embedding-v4 默认 1024）
+  qdrant:
+    host: ${zoo.qdrant.host}
+    port: ${zoo.qdrant.port}
+    collection-name: ${zoo.qdrant.collection-name}
+    vector-size: ${zoo.qdrant.vector-size}
+    rest-port: ${zoo.qdrant.rest-port}
   tencent-map:
     key: ${zoo.tencent-map.key}
   alioss:
