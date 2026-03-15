@@ -11,7 +11,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandle {
     @ExceptionHandler
     public Result handleException(Exception e) {
-        log.error("全局异常处理器，拦截到异常",e);
+        log.error("全局异常处理器，拦截到异常", e);
+        // 业务 RuntimeException 直接返回具体提示，便于前端展示
+        if (e instanceof RuntimeException && e.getMessage() != null && !e.getMessage().isEmpty()) {
+            return Result.error(e.getMessage());
+        }
         return Result.error("对不起，服务器发生异常，请稍后重试");
     }
 }

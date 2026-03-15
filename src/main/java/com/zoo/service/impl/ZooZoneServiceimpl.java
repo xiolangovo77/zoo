@@ -3,6 +3,7 @@ package com.zoo.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.zoo.mapper.AnimalMapper;
 import com.zoo.mapper.ZooZoneMapper;
 import com.zoo.model.dto.ZooZoneDTO;
 import com.zoo.model.dto.ZooZoneQueryDTO;
@@ -20,6 +21,8 @@ import java.util.List;
 public class ZooZoneServiceimpl implements ZooZoneService {
     @Resource
     private ZooZoneMapper zooZoneMapper;
+    @Resource
+    private AnimalMapper animalMapper;
 
     /**
      * 新增园区
@@ -32,10 +35,14 @@ public class ZooZoneServiceimpl implements ZooZoneService {
     }
 
     /**
-     * 删除ById
+     * 删除ById（若该区域下还有动物则不允许删除）
      */
     @Override
     public void deleteById(Integer id) {
+        int count = animalMapper.countByZoneId(id);
+        if (count > 0) {
+            throw new RuntimeException("该区域下还有 " + count + " 只动物，无法删除，请先移出或删除动物");
+        }
         zooZoneMapper.deleteById(id);
     }
 

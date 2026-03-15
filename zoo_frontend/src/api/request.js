@@ -20,8 +20,8 @@ request.interceptors.request.use(
 request.interceptors.response.use(
   (res) => {
     const { code, msg, data } = res.data ?? {}
-    // 后端 code=1 表示请求成功（0、1、200 均视为成功）
-    if (code !== undefined && code !== 0 && code !== 1 && code !== 200) {
+    // 后端 code=1 表示成功，code=0 表示业务失败，其他非成功码也视为失败
+    if (code === 0 || (code !== undefined && code !== 1 && code !== 200)) {
       return Promise.reject(new Error(msg || '请求失败'))
     }
     return res.data

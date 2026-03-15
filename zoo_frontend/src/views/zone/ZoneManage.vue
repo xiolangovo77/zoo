@@ -471,7 +471,11 @@ function onMapContextMenu(ev) {
 }
 
 async function onDelete(row) {
-  await ElMessageBox.confirm('确定删除该区域？', '提示', { type: 'warning' }).catch(() => {})
+  try {
+    await ElMessageBox.confirm('确定删除该区域？', '提示', { type: 'warning' })
+  } catch {
+    return // 用户点击了取消，不执行删除
+  }
   try {
     await deleteZone(row.id)
     window.location.reload()

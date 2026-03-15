@@ -26,5 +26,8 @@ public interface AnimalMapper {
 
     // 条件列表查询（配合 PageHelper 实现分页）
     List<Animal> list(Animal animal);
+
+    // 统计指定区域下的动物数量（未逻辑删除）
+    int countByZoneId(Integer zoneId);
 }
 
