@@ -25,11 +25,12 @@ public class RagConfig {
 
     @Bean
     public EmbeddingStore<TextSegment> embeddingStore() {
-        return QdrantEmbeddingStore.builder()
+        EmbeddingStore<TextSegment> qdrantStore = QdrantEmbeddingStore.builder()
                 .host(qdrantProperties.getHost())
                 .port(qdrantProperties.getPort())
                 .collectionName(qdrantProperties.getCollectionName())
                 .build();
+        return new QdrantWithVectorSearchStore(qdrantStore, qdrantProperties);
     }
 
     @Bean
