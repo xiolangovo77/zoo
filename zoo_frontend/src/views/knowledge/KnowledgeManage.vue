@@ -131,7 +131,10 @@ onMounted(loadList)
       <el-col :span="12" class="panel list-panel">
         <el-card shadow="never" class="card-full">
           <template #header>
-            <span>知识库文档列表</span>
+            <div class="card-header">
+              <span>知识库文档列表</span>
+              <el-button type="primary" size="small" @click="onAdd">新增文档</el-button>
+            </div>
           </template>
           <div class="toolbar">
             <el-input v-model="query.title" placeholder="标题" clearable style="width: 160px" @keyup.enter="doSearch" />
@@ -231,6 +234,11 @@ onMounted(loadList)
   overflow: auto;
   display: flex;
   flex-direction: column;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .toolbar {
   display: flex;

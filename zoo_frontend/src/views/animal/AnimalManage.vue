@@ -225,7 +225,10 @@ onMounted(() => {
       <el-col :span="12" class="panel list-panel">
         <el-card shadow="never" class="card-full">
           <template #header>
-            <span>动物列表</span>
+            <div class="card-header">
+              <span>动物列表</span>
+              <el-button type="primary" size="small" @click="onAdd">新增动物</el-button>
+            </div>
           </template>
           <div class="toolbar">
             <el-input v-model="query.name" placeholder="动物名称" clearable style="width: 140px" @keyup.enter="doSearch" />
@@ -371,6 +374,11 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
 }
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -401,7 +409,7 @@ onMounted(() => {
 }
 .desc-unified {
   width: 100%;
-  min-height: 160px;
+  min-height: 140px;
   border-radius: 8px;
   border: 1px solid var(--el-border-color-lighter);
   overflow: hidden;
@@ -409,11 +417,11 @@ onMounted(() => {
 .desc-unified.is-editing .desc-textarea :deep(.el-textarea__inner) {
   border: none;
   border-radius: 8px;
-  min-height: 158px !important;
+  min-height: 138px !important;
   resize: none;
 }
 .desc-preview-click {
-  min-height: 160px;
+  min-height: 140px;
   padding: 12px;
   background: var(--el-fill-color-light);
   cursor: text;
@@ -438,7 +446,7 @@ onMounted(() => {
   font-weight: 600;
 }
 .desc-preview-empty {
-  min-height: 136px;
+  min-height: 116px;
   color: var(--el-text-color-placeholder);
   font-size: 13px;
   display: flex;

@@ -3,8 +3,8 @@
 <mapper namespace="com.zoo.mapper.ShowNoticeMapper">
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO show_notice (title, content, level, show_code, start_time, end_time, status, is_deleted, create_time, update_time)
-        VALUES (#{title}, #{content}, #{level}, #{showCode}, #{startTime}, #{endTime}, #{status}, #{isDeleted}, #{createTime}, #{updateTime})
+        INSERT INTO show_notice (title, content, level, show_code, start_time, end_time, status,  create_time, update_time)
+        VALUES (#{title}, #{content}, #{level}, #{showCode}, #{startTime}, #{endTime}, #{status},  #{createTime}, #{updateTime})
     </insert>
 
     <update id="deleteById">

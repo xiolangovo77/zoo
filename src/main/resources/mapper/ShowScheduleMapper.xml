@@ -3,8 +3,8 @@
 <mapper namespace="com.zoo.mapper.ShowScheduleMapper">
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO show_schedule (show_code, show_name, show_date, start_time, end_time, status, is_deleted, create_time, update_time)
-        VALUES (#{showCode}, #{showName}, #{showDate}, #{startTime}, #{endTime}, #{status}, #{isDeleted}, #{createTime}, #{updateTime})
+        INSERT INTO show_schedule (show_code, show_name, show_date, start_time, end_time, status, create_time, update_time)
+        VALUES (#{showCode}, #{showName}, #{showDate}, #{startTime}, #{endTime}, #{status}, #{createTime}, #{updateTime})
     </insert>
 
     <update id="deleteById">

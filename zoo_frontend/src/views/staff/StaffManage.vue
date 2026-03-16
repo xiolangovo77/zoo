@@ -180,7 +180,10 @@ onMounted(loadList)
       <el-col :span="12" class="panel list-panel">
         <el-card shadow="never" class="card-full">
           <template #header>
-            <span>员工账号列表</span>
+            <div class="card-header">
+              <span>员工账号列表</span>
+              <el-button type="primary" size="small" @click="onAdd">新增员工</el-button>
+            </div>
           </template>
           <div class="toolbar">
             <el-input v-model="query.realName" placeholder="真实姓名" clearable style="width: 120px" @keyup.enter="doSearch" />
@@ -288,6 +291,11 @@ onMounted(loadList)
   overflow: auto;
   display: flex;
   flex-direction: column;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .toolbar {
   display: flex;

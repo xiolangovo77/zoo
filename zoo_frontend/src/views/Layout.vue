@@ -11,6 +11,8 @@ import {
   Place,
   User,
   Setting,
+  Calendar,
+  BellFilled,
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -22,6 +24,8 @@ const menus = computed(() => {
     { path: '/animal', title: '动物管理', icon: Collection },
     { path: '/knowledge', title: '知识库文档', icon: Document },
     { path: '/zone', title: '园区管理', icon: Place },
+    { path: '/show-schedule', title: '演出日程管理', icon: Calendar },
+    { path: '/show-notice', title: '通知管理', icon: BellFilled },
     { path: '/extra', title: '附加管理', icon: Setting },
   ]
   if (userStore.isAdmin) {
