@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zoo.mapper.ShowNoticeMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO show_notice (title, content, level, show_code, start_time, end_time, status, is_deleted, create_time, update_time)
+        VALUES (#{title}, #{content}, #{level}, #{showCode}, #{startTime}, #{endTime}, #{status}, #{isDeleted}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="deleteById">
+        UPDATE show_notice SET is_deleted = 1 WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.zoo.model.entity.ShowNotice">
+        SELECT * FROM show_notice WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <update id="update">
+        UPDATE show_notice
+        <set>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="level != null">level = #{level},</if>
+            <if test="showCode != null and showCode != ''">show_code = #{showCode},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        WHERE id = #{id} AND is_deleted = 0
+    </update>
+
+    <select id="list" resultType="com.zoo.model.entity.ShowNotice">
+        SELECT * FROM show_notice
+        WHERE is_deleted = 0
+        <if test="title != null and title != ''">
+            AND title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="level != null">
+            AND level = #{level}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        <if test="showCode != null and showCode != ''">
+            AND show_code = #{showCode}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="listActive" resultType="com.zoo.model.entity.ShowNotice">
+        SELECT * FROM show_notice
+        WHERE is_deleted = 0
+          AND status = 1
+          AND start_time &lt;= #{now}
+          AND (end_time IS NULL OR end_time &gt;= #{now})
+        ORDER BY level DESC, start_time DESC
+    </select>
+
+</mapper>
+

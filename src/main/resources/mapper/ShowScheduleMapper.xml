@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zoo.mapper.ShowScheduleMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO show_schedule (show_code, show_name, show_date, start_time, end_time, status, is_deleted, create_time, update_time)
+        VALUES (#{showCode}, #{showName}, #{showDate}, #{startTime}, #{endTime}, #{status}, #{isDeleted}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="deleteById">
+        UPDATE show_schedule SET is_deleted = 1 WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.zoo.model.entity.ShowSchedule">
+        SELECT * FROM show_schedule WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <update id="update">
+        UPDATE show_schedule
+        <set>
+            <if test="showCode != null and showCode != ''">show_code = #{showCode},</if>
+            <if test="showName != null and showName != ''">show_name = #{showName},</if>
+            <if test="showDate != null">show_date = #{showDate},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        WHERE id = #{id} AND is_deleted = 0
+    </update>
+
+    <select id="list" resultType="com.zoo.model.entity.ShowSchedule">
+        SELECT * FROM show_schedule
+        WHERE is_deleted = 0
+        <if test="showCode != null and showCode != ''">
+            AND show_code = #{showCode}
+        </if>
+        <if test="showName != null and showName != ''">
+            AND show_name LIKE CONCAT('%', #{showName}, '%')
+        </if>
+        <if test="showDate != null">
+            AND show_date = #{showDate}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY show_date ASC, start_time ASC
+    </select>
+
+    <select id="listByDate" resultType="com.zoo.model.entity.ShowSchedule">
+        SELECT * FROM show_schedule
+        WHERE is_deleted = 0
+          AND show_date = #{showDate}
+        ORDER BY show_code ASC, start_time ASC
+    </select>
+
+</mapper>
+

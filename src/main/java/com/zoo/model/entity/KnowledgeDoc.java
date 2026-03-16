@@ -19,7 +19,7 @@ public class KnowledgeDoc {
     @Schema(description = "具体的规则或通知文本")
     private String content;
 
-    @Schema(description = "类型：1-表演时间, 2-紧急通知, 3-常驻规定")
+    @Schema(description = "类型：1-园区规则, 2-动物科普, 3-常驻规定, 4-其他")
     private Integer docType;
 
     @Schema(description = "向量库同步状态：0-未同步, 1-已同步")
