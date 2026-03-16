@@ -21,6 +21,9 @@ public interface AnimalMapper {
     // 根据 ID 查询
     Animal selectById(Long id);
 
+    // 根据动物名字查询
+    Animal selectByName(String name);
+
     @AutoFill(OperationType.UPDATE)
     // 更新
     void update(Animal animal);

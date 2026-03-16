@@ -4,6 +4,7 @@ package com.zoo.controller.admin;
 import com.alibaba.dashscope.exception.NoApiKeyException;
 import com.alibaba.dashscope.exception.UploadFileException;
 import com.zoo.result.Result;
+import com.zoo.service.common.CommonService;
 import com.zoo.utils.AliOssUtil;
 import com.zoo.utils.ImageRecognizeUtil;
 import io.swagger.v3.oas.annotations.Operation;
@@ -39,9 +40,9 @@ public class CommonController {
 
     @Autowired
     private AliOssUtil aliOssUtil;
-
+    
     @Resource
-    private ImageRecognizeUtil imageRecognizeUtil;
+    private CommonService commonService;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -59,12 +60,7 @@ public class CommonController {
     public Result<String> upload(MultipartFile file){
         log.info("文件上传：{}",file);
         try {
-            //原始文件名
-            String originalFilename = file.getOriginalFilename();
-            //截取原始文件的后缀
-            String extension=originalFilename.substring(originalFilename.lastIndexOf("."));
-            //构造新文件名称
-            String objectName= UUID.randomUUID().toString()+extension;
+            String objectName = GetObjectName(file);
             //文件的请求路径
             String filePath=aliOssUtil.upload(file.getBytes(),objectName);
             return Result.success(filePath);
@@ -105,24 +101,21 @@ public class CommonController {
         }
     }
 
-    @PostMapping("/recognize")
+    @GetMapping("/recognize")
     @Operation(summary = "图片识别")
-    public Result<String> recognize(MultipartFile file){
-        log.info("图片识别：{}",file);
-        try {
-            //原始文件名
-            String originalFilename = file.getOriginalFilename();
-            //截取原始文件的后缀
-            String extension=originalFilename.substring(originalFilename.lastIndexOf("."));
-            //构造新文件名称
-            String objectName= UUID.randomUUID().toString()+extension;
-            //文件的请求路径
-            String filePath=aliOssUtil.upload(file.getBytes(),objectName);
-            String animal = imageRecognizeUtil.recognize(filePath, "图中是什么动物");
-            return Result.success(animal);
-        } catch (Exception e) {
-            log.error("图片识别失败：{}",e);
-        }
-        return Result.error("图片识别失败");
+    public Result<String> recognize(String imageUrl){
+        log.info("图片识别：{}",imageUrl);
+        String description = commonService.recognizeAnimal(imageUrl);
+        return Result.success(description);
+    }
+
+    private String GetObjectName(MultipartFile file){
+        //原始文件名
+        String originalFilename = file.getOriginalFilename();
+        //截取原始文件的后缀
+        String extension=originalFilename.substring(originalFilename.lastIndexOf("."));
+        //构造新文件名称
+        String objectName= UUID.randomUUID().toString()+extension;
+        return objectName;
     }
 }

@@ -73,6 +73,9 @@
     <select id="countByZoneId" resultType="int">
         SELECT COUNT(*) FROM animal WHERE zone_id = #{zoneId} AND is_deleted = 0
     </select>
+    <select id="selectByName" resultType="com.zoo.model.entity.Animal">
+        SELECT * FROM animal WHERE name = #{name} AND is_deleted = 0
+    </select>
 
 </mapper>
 
