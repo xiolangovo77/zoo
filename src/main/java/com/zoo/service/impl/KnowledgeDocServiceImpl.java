@@ -96,8 +96,16 @@ public class KnowledgeDocServiceImpl implements KnowledgeDocService {
      */
     @Override
     public void update(KnowledgeDocDTO knowledgeDocDTO) {
+        // 先删除向量库中旧数据对应的向量
+        if (knowledgeDocDTO.getId() != null) {
+            deleteVectorsByDocId(knowledgeDocDTO.getId());
+        }
+
+        // 更新数据库中的文档数据，并将 syncStatus 置为未同步（0），
+        // 由定时任务重新将最新内容向量化写入 Qdrant
         KnowledgeDoc knowledgeDoc = new KnowledgeDoc();
         BeanUtils.copyProperties(knowledgeDocDTO, knowledgeDoc);
+        knowledgeDoc.setSyncStatus(0);
         knowledgeDocMapper.update(knowledgeDoc);
     }
 

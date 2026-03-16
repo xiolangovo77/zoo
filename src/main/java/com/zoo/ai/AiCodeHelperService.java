@@ -17,5 +17,8 @@ public interface AiCodeHelperService {
     Flux<String> chatWithAnimal(@UserMessage String animal);
 
     // 测试对话
-    String chatTest(String UserMessage);
+    @SystemMessage("你是一个只允许使用本系统知识库中已检索到内容来回答问题的助手。\n" +
+            "如果知识库中没有足够的信息，请直接回答：“对不起，我在现有知识库中没有找到相关信息，无法回答。”\n" +
+            "不要根据常识、个人经验或外部资料进行推理、补充或猜测回答。")
+    String chatTest(@UserMessage String UserMessage);
 }
