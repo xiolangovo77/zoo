@@ -13,6 +13,7 @@ const query = reactive({
   level: null,
   status: null,
   showCode: '',
+  syncStatus: null,
 })
 
 const levelOptions = [
@@ -25,6 +26,10 @@ const statusOptions = [
   { label: '禁用', value: 0 },
   { label: '启用', value: 1 },
 ]
+const syncOptions = [
+  { label: '未同步', value: 0 },
+  { label: '已同步', value: 1 },
+]
 
 const formRef = ref(null)
 const form = reactive({
@@ -36,6 +41,7 @@ const form = reactive({
   startTime: '',
   endTime: '',
   status: 1,
+  syncStatus: 0,
 })
 const formRules = {
   title: [{ required: true, message: '请输入标题', trigger: 'blur' }],
@@ -53,6 +59,7 @@ async function loadList() {
     if (!params.showCode) delete params.showCode
     if (params.level == null) delete params.level
     if (params.status == null) delete params.status
+    if (params.syncStatus == null) delete params.syncStatus
     const res = await getShowNoticePage(params)
     const data = res?.data ?? res
     list.value = data?.records ?? []
@@ -74,6 +81,7 @@ function resetSearch() {
   query.showCode = ''
   query.level = null
   query.status = null
+  query.syncStatus = null
   query.pageNum = 1
   loadList()
 }
@@ -87,6 +95,7 @@ function assignForm(row) {
   form.startTime = row?.startTime ?? ''
   form.endTime = row?.endTime ?? ''
   form.status = row?.status ?? 1
+  form.syncStatus = row?.syncStatus ?? 0
 }
 
 function onAdd() {
@@ -175,6 +184,9 @@ onMounted(loadList)
             <el-select v-model="query.status" placeholder="状态" clearable style="width: 110px">
               <el-option v-for="s in statusOptions" :key="s.value" :label="s.label" :value="s.value" />
             </el-select>
+            <el-select v-model="query.syncStatus" placeholder="同步状态" clearable style="width: 110px">
+              <el-option v-for="s in syncOptions" :key="s.value" :label="s.label" :value="s.value" />
+            </el-select>
             <el-button type="primary" @click="doSearch">查询</el-button>
             <el-button @click="resetSearch">重置</el-button>
           </div>
@@ -203,6 +215,11 @@ onMounted(loadList)
             <el-table-column prop="status" label="状态" width="50">
               <template #default="{ row }">
                 {{ row.status === 1 ? '启用' : '禁用' }}
+              </template>
+            </el-table-column>
+            <el-table-column prop="syncStatus" label="同步" width="60">
+              <template #default="{ row }">
+                {{ row.syncStatus === 1 ? '已同步' : '未同步' }}
               </template>
             </el-table-column>
             <el-table-column label="操作" width="120" fixed="right">
@@ -277,6 +294,9 @@ onMounted(loadList)
                   <el-radio :value="0">禁用</el-radio>
                 </el-radio-group>
               </el-form-item>
+              <el-form-item label="同步状态" prop="syncStatus">
+                <span class="sync-status-readonly">{{ form.syncStatus === 1 ? '已同步' : '未同步' }}</span>
+              </el-form-item>
               <el-form-item>
                 <el-button type="primary" :loading="saveLoading" @click="onSave">保存</el-button>
                 <el-button @click="onCancelEdit">取消</el-button>
@@ -345,6 +365,9 @@ onMounted(loadList)
 }
 .form {
   max-width: 540px;
+}
+.sync-status-readonly {
+  color: var(--el-text-color-regular);
 }
 </style>
 

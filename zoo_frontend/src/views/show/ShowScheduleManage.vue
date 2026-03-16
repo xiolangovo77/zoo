@@ -13,12 +13,17 @@ const query = reactive({
   showName: '',
   showDate: '',
   status: null,
+  syncStatus: null,
 })
 
 const statusOptions = [
   { label: '正常', value: 0 },
   { label: '取消', value: 1 },
   { label: '调整', value: 2 },
+]
+const syncOptions = [
+  { label: '未同步', value: 0 },
+  { label: '已同步', value: 1 },
 ]
 
 const formRef = ref(null)
@@ -30,6 +35,7 @@ const form = reactive({
   startTime: '',
   endTime: '',
   status: 0,
+  syncStatus: 0,
 })
 const formRules = {
   showCode: [{ required: true, message: '请输入节目编码', trigger: 'blur' }],
@@ -48,6 +54,7 @@ async function loadList() {
     if (!params.showName) delete params.showName
     if (!params.showDate) delete params.showDate
     if (params.status == null) delete params.status
+    if (params.syncStatus == null) delete params.syncStatus
     const res = await getShowSchedulePage(params)
     const data = res?.data ?? res
     list.value = data?.records ?? []
@@ -69,6 +76,7 @@ function resetSearch() {
   query.showName = ''
   query.showDate = ''
   query.status = null
+  query.syncStatus = null
   query.pageNum = 1
   loadList()
 }
@@ -81,6 +89,7 @@ function assignForm(row) {
   form.startTime = row?.startTime ?? ''
   form.endTime = row?.endTime ?? ''
   form.status = row?.status ?? 0
+  form.syncStatus = row?.syncStatus ?? 0
 }
 
 function onAdd() {
@@ -172,6 +181,9 @@ onMounted(loadList)
             <el-select v-model="query.status" placeholder="状态" clearable style="width: 110px">
               <el-option v-for="s in statusOptions" :key="s.value" :label="s.label" :value="s.value" />
             </el-select>
+            <el-select v-model="query.syncStatus" placeholder="同步状态" clearable style="width: 110px">
+              <el-option v-for="s in syncOptions" :key="s.value" :label="s.label" :value="s.value" />
+            </el-select>
             <el-button type="primary" @click="doSearch">查询</el-button>
             <el-button @click="resetSearch">重置</el-button>
           </div>
@@ -183,7 +195,7 @@ onMounted(loadList)
             height="calc(100vh - 280px)"
             class="compact-table"
           >
-            <el-table-column prop="showName" label="节目名称" width="150" show-overflow-tooltip />
+            <el-table-column prop="showName" label="节目名称" width="110" show-overflow-tooltip />
             <el-table-column prop="showDate" label="日期" width="110" />
             <el-table-column label="时间" width="150">
               <template #default="{ row }">
@@ -193,6 +205,11 @@ onMounted(loadList)
             <el-table-column prop="status" label="状态" width="50">
               <template #default="{ row }">
                 {{ statusOptions.find(s => s.value === row.status)?.label || row.status }}
+              </template>
+            </el-table-column>
+            <el-table-column prop="syncStatus" label="同步" width="80">
+              <template #default="{ row }">
+                {{ row.syncStatus === 1 ? '已同步' : '未同步' }}
               </template>
             </el-table-column>
             <el-table-column label="操作" width="120" fixed="right">
@@ -260,6 +277,9 @@ onMounted(loadList)
                   <el-radio :value="2">调整</el-radio>
                 </el-radio-group>
               </el-form-item>
+              <el-form-item label="同步状态" prop="syncStatus">
+                <span class="sync-status-readonly">{{ form.syncStatus === 1 ? '已同步' : '未同步' }}</span>
+              </el-form-item>
               <el-form-item>
                 <el-button type="primary" :loading="saveLoading" @click="onSave">保存</el-button>
                 <el-button @click="onCancelEdit">取消</el-button>
@@ -323,6 +343,9 @@ onMounted(loadList)
 }
 .form {
   max-width: 520px;
+}
+.sync-status-readonly {
+  color: var(--el-text-color-regular);
 }
 </style>
 
