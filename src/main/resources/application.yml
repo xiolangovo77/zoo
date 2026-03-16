@@ -46,6 +46,9 @@ zoo:
     access-key-id: ${zoo.alioss.access-key-id}
     access-key-secret: ${zoo.alioss.access-key-secret}
     bucket-name: ${zoo.alioss.bucket-name}
+  alimodel:
+    api-key: ${zoo.alimodel.api-key}
+    vision-model-name: ${zoo.alimodel.vision-model-name}
   wxchat:
     app-id: ${zoo.wxchat.app-id}
     secret: ${zoo.wxchat.app-secret}
