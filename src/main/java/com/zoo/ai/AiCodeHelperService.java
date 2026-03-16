@@ -15,4 +15,7 @@ public interface AiCodeHelperService {
     // 流式对话
     @SystemMessage(fromResource = "prompts/animal-popular-science-prompt.txt")
     Flux<String> chatWithAnimal(@UserMessage String animal);
+
+    // 测试对话
+    String chatTest(String UserMessage);
 }

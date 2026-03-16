@@ -55,4 +55,10 @@ public class AiController {
 
         return emitter;
     }
+
+    @GetMapping("/test")
+    public Result<String> test(@RequestParam String message) {
+        log.info("用户的问题是: {}", message);
+        return Result.success(aiCodeHelperService.chatTest(message));
+    }
 }
