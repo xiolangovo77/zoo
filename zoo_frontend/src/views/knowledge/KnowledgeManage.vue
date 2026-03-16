@@ -19,9 +19,10 @@ const formLoading = ref(false)
 const saveLoading = ref(false)
 
 const docTypeOptions = [
-  { label: '表演时间', value: 1 },
-  { label: '紧急通知', value: 2 },
+  { label: '园区规则', value: 1 },
+  { label: '动物科普', value: 2 },
   { label: '常驻规定', value: 3 },
+  { label: '其他', value: 4 },
 ]
 const syncOptions = [
   { label: '未同步', value: 0 },

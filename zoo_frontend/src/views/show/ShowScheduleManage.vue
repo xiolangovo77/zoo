@@ -183,9 +183,9 @@ onMounted(loadList)
             height="calc(100vh - 280px)"
             class="compact-table"
           >
-            <el-table-column prop="showName" label="节目名称" min-width="80" show-overflow-tooltip />
-            <el-table-column prop="showDate" label="日期" width="100" />
-            <el-table-column label="时间" width="140">
+            <el-table-column prop="showName" label="节目名称" width="150" show-overflow-tooltip />
+            <el-table-column prop="showDate" label="日期" width="110" />
+            <el-table-column label="时间" width="150">
               <template #default="{ row }">
                 <span>{{ row.startTime }} <span v-if="row.endTime">~ {{ row.endTime }}</span></span>
               </template>
