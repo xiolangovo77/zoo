@@ -33,6 +33,9 @@ public class ShowSchedule {
     @Schema(description = "状态：0-正常，1-取消，2-调整")
     private Integer status;
 
+    @Schema(description = "向量库同步状态：0-未同步, 1-已同步")
+    private Integer syncStatus;
+
     @Hidden
     @Schema(description = "逻辑删除标志：0-未删除，1-已删除")
     private Integer isDeleted;

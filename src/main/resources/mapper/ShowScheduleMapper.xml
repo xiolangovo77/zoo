@@ -3,8 +3,8 @@
 <mapper namespace="com.zoo.mapper.ShowScheduleMapper">
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO show_schedule (show_code, show_name, show_date, start_time, end_time, status, create_time, update_time)
-        VALUES (#{showCode}, #{showName}, #{showDate}, #{startTime}, #{endTime}, #{status}, #{createTime}, #{updateTime})
+        INSERT INTO show_schedule (show_code, show_name, show_date, start_time, end_time, status, sync_status, create_time, update_time)
+        VALUES (#{showCode}, #{showName}, #{showDate}, #{startTime}, #{endTime}, #{status}, #{syncStatus}, #{createTime}, #{updateTime})
     </insert>
 
     <update id="deleteById">
@@ -24,6 +24,7 @@
             <if test="startTime != null">start_time = #{startTime},</if>
             <if test="endTime != null">end_time = #{endTime},</if>
             <if test="status != null">status = #{status},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
         </set>
         WHERE id = #{id} AND is_deleted = 0
@@ -43,6 +44,9 @@
         </if>
         <if test="status != null">
             AND status = #{status}
+        </if>
+        <if test="syncStatus != null">
+            AND sync_status = #{syncStatus}
         </if>
         ORDER BY show_date ASC, start_time ASC
     </select>

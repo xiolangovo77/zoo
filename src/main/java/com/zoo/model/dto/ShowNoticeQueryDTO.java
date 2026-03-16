@@ -24,5 +24,8 @@ public class ShowNoticeQueryDTO {
 
     @Schema(description = "关联节目编码（逻辑外键，可为空）")
     private String showCode;
+
+    @Schema(description = "向量库同步状态：0-未同步, 1-已同步（精确查询）")
+    private Integer syncStatus;
 }
 

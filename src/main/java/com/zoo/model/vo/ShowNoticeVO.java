@@ -27,5 +27,7 @@ public class ShowNoticeVO {
     private LocalDateTime endTime;
 
     private Integer status;
+
+    private Integer syncStatus;
 }
 

@@ -7,6 +7,7 @@ import com.zoo.model.dto.ShowScheduleDTO;
 import com.zoo.model.dto.ShowScheduleQueryDTO;
 import com.zoo.model.entity.ShowSchedule;
 import com.zoo.model.vo.ShowScheduleVO;
+import com.zoo.service.ai.RagVectorService;
 import com.zoo.result.PageResult;
 import com.zoo.service.ShowScheduleService;
 import jakarta.annotation.Resource;
@@ -20,19 +21,27 @@ import java.util.stream.Collectors;
 @Service
 public class ShowScheduleServiceImpl implements ShowScheduleService {
 
+    private static final int SYNC_STATUS_UNSYNCED = 0;
+    private static final String SOURCE = "show_schedule";
+
     @Resource
     private ShowScheduleMapper showScheduleMapper;
+
+    @Resource
+    private RagVectorService ragVectorService;
 
     @Override
     public void add(ShowScheduleDTO dto) {
         ShowSchedule entity = new ShowSchedule();
         BeanUtils.copyProperties(dto, entity);
+        entity.setSyncStatus(SYNC_STATUS_UNSYNCED);
         showScheduleMapper.insert(entity);
     }
 
     @Override
     public void deleteById(Long id) {
         showScheduleMapper.deleteById(id);
+        ragVectorService.deleteBySourceAndId(SOURCE, id);
     }
 
     @Override
@@ -48,8 +57,12 @@ public class ShowScheduleServiceImpl implements ShowScheduleService {
 
     @Override
     public void update(ShowScheduleDTO dto) {
+        if (dto.getId() != null) {
+            ragVectorService.deleteBySourceAndId(SOURCE, dto.getId());
+        }
         ShowSchedule entity = new ShowSchedule();
         BeanUtils.copyProperties(dto, entity);
+        entity.setSyncStatus(SYNC_STATUS_UNSYNCED);
         showScheduleMapper.update(entity);
     }
 

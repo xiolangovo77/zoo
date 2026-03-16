@@ -23,5 +23,7 @@ public class ShowScheduleVO {
     private LocalTime endTime;
 
     private Integer status;
+
+    private Integer syncStatus;
 }
 

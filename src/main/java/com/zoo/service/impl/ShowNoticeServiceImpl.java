@@ -7,6 +7,7 @@ import com.zoo.model.dto.ShowNoticeDTO;
 import com.zoo.model.dto.ShowNoticeQueryDTO;
 import com.zoo.model.entity.ShowNotice;
 import com.zoo.model.vo.ShowNoticeVO;
+import com.zoo.service.ai.RagVectorService;
 import com.zoo.result.PageResult;
 import com.zoo.service.ShowNoticeService;
 import jakarta.annotation.Resource;
@@ -20,19 +21,27 @@ import java.util.stream.Collectors;
 @Service
 public class ShowNoticeServiceImpl implements ShowNoticeService {
 
+    private static final int SYNC_STATUS_UNSYNCED = 0;
+    private static final String SOURCE = "show_notice";
+
     @Resource
     private ShowNoticeMapper showNoticeMapper;
+
+    @Resource
+    private RagVectorService ragVectorService;
 
     @Override
     public void add(ShowNoticeDTO dto) {
         ShowNotice entity = new ShowNotice();
         BeanUtils.copyProperties(dto, entity);
+        entity.setSyncStatus(SYNC_STATUS_UNSYNCED);
         showNoticeMapper.insert(entity);
     }
 
     @Override
     public void deleteById(Long id) {
         showNoticeMapper.deleteById(id);
+        ragVectorService.deleteBySourceAndId(SOURCE, id);
     }
 
     @Override
@@ -48,8 +57,12 @@ public class ShowNoticeServiceImpl implements ShowNoticeService {
 
     @Override
     public void update(ShowNoticeDTO dto) {
+        if (dto.getId() != null) {
+            ragVectorService.deleteBySourceAndId(SOURCE, dto.getId());
+        }
         ShowNotice entity = new ShowNotice();
         BeanUtils.copyProperties(dto, entity);
+        entity.setSyncStatus(SYNC_STATUS_UNSYNCED);
         showNoticeMapper.update(entity);
     }
 

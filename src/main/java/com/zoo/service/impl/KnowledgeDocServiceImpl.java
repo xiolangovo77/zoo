@@ -7,31 +7,26 @@ import com.zoo.model.dto.KnowledgeDocDTO;
 import com.zoo.model.dto.KnowledgeDocQueryDTO;
 import com.zoo.model.entity.KnowledgeDoc;
 import com.zoo.model.vo.KnowledgeDocVO;
-import com.zoo.properties.QdrantProperties;
+import com.zoo.service.ai.RagVectorService;
 import com.zoo.result.PageResult;
 import com.zoo.service.KnowledgeDocService;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class KnowledgeDocServiceImpl implements KnowledgeDocService {
+
+    private static final int SYNC_STATUS_UNSYNCED = 0;
+    private static final String SOURCE = "knowledge_doc";
 
     @Resource
     private KnowledgeDocMapper knowledgeDocMapper;
 
     @Resource
-    private QdrantProperties qdrantProperties;
-
-    private final RestTemplate restTemplate = new RestTemplate();
+    private RagVectorService ragVectorService;
 
     /**
      * 新增知识库文档
@@ -49,32 +44,7 @@ public class KnowledgeDocServiceImpl implements KnowledgeDocService {
     @Override
     public void deleteById(Long id) {
         knowledgeDocMapper.deleteById(id);
-        deleteVectorsByDocId(id);
-    }
-
-    /**
-     * 从 Qdrant 向量库中删除指定文档 ID 对应的向量
-     */
-    private void deleteVectorsByDocId(Long id) {
-        String base = "http://" + qdrantProperties.getHost() + ":" + qdrantProperties.getRestPort();
-        String url = base + "/collections/" + qdrantProperties.getCollectionName() + "/points/delete";
-
-        Map<String, Object> filter = Map.of(
-                "must", List.of(
-                        Map.of(
-                                "key", "id",
-                                "match", Map.of("value", id)
-                        )
-                )
-        );
-
-        Map<String, Object> body = Map.of("filter", filter);
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, headers);
-
-        restTemplate.exchange(url, HttpMethod.POST, entity, Map.class);
+        ragVectorService.deleteBySourceAndId(SOURCE, id);
     }
 
     /**
@@ -98,14 +68,14 @@ public class KnowledgeDocServiceImpl implements KnowledgeDocService {
     public void update(KnowledgeDocDTO knowledgeDocDTO) {
         // 先删除向量库中旧数据对应的向量
         if (knowledgeDocDTO.getId() != null) {
-            deleteVectorsByDocId(knowledgeDocDTO.getId());
+            ragVectorService.deleteBySourceAndId(SOURCE, knowledgeDocDTO.getId());
         }
 
         // 更新数据库中的文档数据，并将 syncStatus 置为未同步（0），
         // 由定时任务重新将最新内容向量化写入 Qdrant
         KnowledgeDoc knowledgeDoc = new KnowledgeDoc();
         BeanUtils.copyProperties(knowledgeDocDTO, knowledgeDoc);
-        knowledgeDoc.setSyncStatus(0);
+        knowledgeDoc.setSyncStatus(SYNC_STATUS_UNSYNCED);
         knowledgeDocMapper.update(knowledgeDoc);
     }
 

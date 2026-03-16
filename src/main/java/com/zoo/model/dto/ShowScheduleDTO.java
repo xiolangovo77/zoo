@@ -30,5 +30,8 @@ public class ShowScheduleDTO {
 
     @Schema(description = "状态：0-正常，1-取消，2-调整")
     private Integer status;
+
+    @Schema(description = "向量库同步状态：0-未同步, 1-已同步（一般无需前端传，后台改时会置为 0）")
+    private Integer syncStatus;
 }
 

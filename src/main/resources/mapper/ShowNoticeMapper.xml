@@ -3,8 +3,8 @@
 <mapper namespace="com.zoo.mapper.ShowNoticeMapper">
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO show_notice (title, content, level, show_code, start_time, end_time, status,  create_time, update_time)
-        VALUES (#{title}, #{content}, #{level}, #{showCode}, #{startTime}, #{endTime}, #{status},  #{createTime}, #{updateTime})
+        INSERT INTO show_notice (title, content, level, show_code, start_time, end_time, status, sync_status, create_time, update_time)
+        VALUES (#{title}, #{content}, #{level}, #{showCode}, #{startTime}, #{endTime}, #{status}, #{syncStatus}, #{createTime}, #{updateTime})
     </insert>
 
     <update id="deleteById">
@@ -25,6 +25,7 @@
             <if test="startTime != null">start_time = #{startTime},</if>
             <if test="endTime != null">end_time = #{endTime},</if>
             <if test="status != null">status = #{status},</if>
+            <if test="syncStatus != null">sync_status = #{syncStatus},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
         </set>
         WHERE id = #{id} AND is_deleted = 0
@@ -44,6 +45,9 @@
         </if>
         <if test="showCode != null and showCode != ''">
             AND show_code = #{showCode}
+        </if>
+        <if test="syncStatus != null">
+            AND sync_status = #{syncStatus}
         </if>
         ORDER BY create_time DESC
     </select>
