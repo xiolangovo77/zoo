@@ -85,7 +85,7 @@ CREATE TABLE `ticket_order` (
                                 `user_id` BIGINT NOT NULL COMMENT '购买人 (逻辑关联 user 表)',
                                 `total_amount` DECIMAL(10,2) NOT NULL COMMENT '订单总支付金额',
                                 `visit_date` DATE NOT NULL COMMENT '预约入园日期',
-                                `status` TINYINT DEFAULT 0 COMMENT '状态：0-待支付, 1-已支付, 2-已部分入园, 3-已全部入园, 4-已退款',
+                                `status` TINYINT DEFAULT 0 COMMENT '状态：0-待支付, 1-已支付, 2-已部分入园, 3-已全部入园, 4-已退款, 5-已取消',
                                 `is_deleted` TINYINT DEFAULT 0 COMMENT '逻辑删除标志：0-未删除，1-已删除',
                                 `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
                                 `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -99,7 +99,7 @@ DROP TABLE IF EXISTS `ticket_order_detail`;
 CREATE TABLE `ticket_order_detail` (
                                        `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '明细 ID',
                                        `order_no` VARCHAR(64) NOT NULL COMMENT '归属的订单号 (逻辑关联 ticket_order 表)',
-                                       `ticket_type` VARCHAR(64) NOT NULL COMMENT '票种 (如：成人票, 儿童票, 优待票)',
+                                       `ticket_type` TINYINT NOT NULL COMMENT '票种类型：1-成人票，2-儿童票，3-优待票',
                                        `unit_price` DECIMAL(10,2) NOT NULL COMMENT '购买时的单价',
                                        `quantity` INT NOT NULL DEFAULT 1 COMMENT '购买数量',
                                        `sub_total` DECIMAL(10,2) NOT NULL COMMENT '该票种小计金额 (unit_price * quantity)',
