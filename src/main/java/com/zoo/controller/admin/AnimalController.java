@@ -13,7 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "动物管理")
-@RestController
+@RestController("adminCommonController")
 @RequestMapping("/admin/animal")
 @Slf4j
 public class AnimalController {

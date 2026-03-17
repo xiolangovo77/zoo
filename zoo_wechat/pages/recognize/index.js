@@ -22,26 +22,53 @@ Page({
         const path = file && file.tempFilePath
         if (!path) return
         this.setData({ localPath: path, imageUrl: '', resultTitle: '', resultText: '' })
-        this.uploadAndRecognize(path)
       },
       fail: () => {},
     })
   },
 
+  onRecognize() {
+    if (this.data.loading) return
+    if (!this.data.localPath) {
+      wx.showToast({ title: '请先选择图片', icon: 'none' })
+      return
+    }
+    this.uploadAndRecognize(this.data.localPath)
+  },
+
   uploadAndRecognize(filePath) {
     this.setData({ loading: true })
-    wx.showLoading({ title: '识别中', mask: true })
 
     uploadFile({
-      url: '/admin/common/upload',
+      url: '/user/common/upload',
       filePath,
       name: 'file',
     })
-      .then((imageUrl) => {
-        if (!imageUrl) throw new Error('上传未返回 imageUrl')
-        this.setData({ imageUrl: String(imageUrl) })
+      .then((uploadRes) => {
+        // 兼容多种后端返回：string / { url } / { imageUrl } / { data: { url } } 等
+        const pick = (v) => (v === null || typeof v === 'undefined' ? '' : String(v))
+        const imageUrl =
+          pick(uploadRes) ||
+          pick(uploadRes && uploadRes.url) ||
+          pick(uploadRes && uploadRes.imageUrl) ||
+          pick(uploadRes && uploadRes.path) ||
+          pick(uploadRes && uploadRes.fileUrl) ||
+          pick(uploadRes && uploadRes.filePath) ||
+          pick(uploadRes && uploadRes.data && (uploadRes.data.url || uploadRes.data.imageUrl))
+
+        if (!imageUrl) {
+          const detail = (() => {
+            try {
+              return JSON.stringify(uploadRes)
+            } catch (_) {
+              return String(uploadRes)
+            }
+          })()
+          throw new Error(`上传未返回 imageUrl：${detail}`)
+        }
+        this.setData({ imageUrl })
         return request({
-          url: '/admin/common/recognize',
+          url: '/user/common/recognize',
           method: 'GET',
           data: { imageUrl: String(imageUrl) },
           showLoading: false,
@@ -57,7 +84,6 @@ Page({
         wx.showToast({ title: (e && e.msg) || e.message || '识别失败', icon: 'none' })
       })
       .finally(() => {
-        wx.hideLoading()
         this.setData({ loading: false })
       })
   },
@@ -72,71 +98,4 @@ Page({
   goChat() {
     wx.navigateTo({ url: '/pages/chat/index' })
   },
-})
-
-// pages/recognize/index.js
-Page({
-
-  /**
-   * 页面的初始数据
-   */
-  data: {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-
-  }
 })

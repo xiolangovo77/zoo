@@ -33,7 +33,9 @@ function uploadFile({ url, filePath, name = 'file', formData = {}, timeout = 300
             // ignore
           }
           if (body && typeof body.code !== 'undefined') {
-            if (body.code === 0) return resolve(body.data)
+            // 与 request.js 保持一致：常见后端约定 code=1 表示成功；也兼容 code=0
+            const code = Number(body.code)
+            if (code === 1 || code === 0) return resolve(body.data)
             return reject({ type: 'biz', msg: body.msg || '上传失败', raw: body })
           }
           resolve(body)
