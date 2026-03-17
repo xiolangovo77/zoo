@@ -52,13 +52,16 @@
         ORDER BY create_time DESC
     </select>
 
-    <select id="listActive" resultType="com.zoo.model.entity.ShowNotice">
+    <select id="listLatestActive" resultType="com.zoo.model.entity.ShowNotice">
         SELECT * FROM show_notice
         WHERE is_deleted = 0
           AND status = 1
           AND start_time &lt;= #{now}
           AND (end_time IS NULL OR end_time &gt;= #{now})
-        ORDER BY level DESC, start_time DESC
+        ORDER BY level DESC, update_time DESC
+        <if test="limit != null and limit &gt; 0">
+            LIMIT #{limit}
+        </if>
     </select>
 
 </mapper>

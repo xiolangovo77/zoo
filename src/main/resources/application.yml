@@ -6,6 +6,11 @@ spring:
     active: dev
   main:
     allow-circular-references: true
+  cache:
+    type: redis
+    redis:
+      time-to-live: 120s
+      cache-null-values: false
   datasource:
     driver-class-name: ${zoo.datasource.driver-class-name}
     url: jdbc:mysql://${zoo.datasource.host}:${zoo.datasource.port}/${zoo.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true

@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Tag(name = "游客端演出与通知")
@@ -40,10 +39,9 @@ public class ShowPublicController {
 
     @Operation(summary = "获取当前有效通知列表")
     @GetMapping("/notice/active")
-    public Result<List<ShowNoticeVO>> listActiveNotices() {
-        LocalDateTime now = LocalDateTime.now();
-        log.info("查询当前有效通知，now={}", now);
-        List<ShowNoticeVO> list = showNoticeService.listActive(now);
+    public Result<List<ShowNoticeVO>> listActiveNotices(Integer limit) {
+        log.info("查询当前有效通知，limit={}", limit);
+        List<ShowNoticeVO> list = showNoticeService.listActive(limit);
         return Result.success(list);
     }
 }

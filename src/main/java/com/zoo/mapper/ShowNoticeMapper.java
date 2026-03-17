@@ -23,6 +23,6 @@ public interface ShowNoticeMapper {
 
     List<ShowNotice> list(ShowNotice condition);
 
-    List<ShowNotice> listActive(LocalDateTime now);
+    List<ShowNotice> listLatestActive(LocalDateTime now, Integer limit);
 }
 

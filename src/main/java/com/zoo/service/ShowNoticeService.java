@@ -20,6 +20,6 @@ public interface ShowNoticeService {
 
     PageResult pageQuery(ShowNoticeQueryDTO queryDTO);
 
-    List<ShowNoticeVO> listActive(LocalDateTime now);
+    List<ShowNoticeVO> listActive(Integer limit);
 }
 
