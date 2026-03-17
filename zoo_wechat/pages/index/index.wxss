@@ -165,22 +165,27 @@ page {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: var(--bottom-nav-pad-y) 0 10px;
+  padding: var(--bottom-nav-pad-y) 0 calc(10px + var(--safe-bottom));
   height: var(--bottom-nav-height);
+  box-sizing: border-box;
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 20;
 }
 .bottom-nav-inner {
   width: 100%;
   margin: 0 var(--bottom-nav-side);
   height: 100%;
   background: #fff;
-  border-radius: 28rpx 28rpx 0 0;
+  /* 椭圆/胶囊外壳 */
+  border-radius: 9999rpx;
   box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.08);
   display: flex;
   align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .nav-item {
   flex: 1;

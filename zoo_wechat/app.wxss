@@ -1,6 +1,7 @@
 /**app.wxss**/
 page {
-  --safe-bottom: env(safe-area-inset-bottom);
+  /* 安全区：无刘海设备为 0，iPhone 等约 34px */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --bottom-nav-base-height: 104rpx;
   --bottom-nav-gap: 24rpx;
   --bottom-nav-side: 16rpx;

@@ -6,17 +6,22 @@
 }
 .chat-list {
   flex: 1;
+  min-height: 0;
   padding: 20rpx;
-  padding-bottom: calc(var(--bottom-nav-height) + 220rpx);
+  padding-bottom: 20rpx;
   box-sizing: border-box;
 }
 .bottom-area {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(var(--bottom-nav-height) + 12rpx);
+  bottom: var(--bottom-nav-height);
+  width: 100%;
   background: #f6f7fb;
   z-index: 10;
+}
+.chat-bottom {
+  height: 1px;
 }
 .msg {
   display: flex;
@@ -78,7 +83,14 @@
 }
 .send {
   height: 76rpx;
-  line-height: 76rpx;
+  min-height: 76rpx;
+  min-width: 140rpx;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: normal !important;
 }
 
 /* 底部导航 - 与首页一致 */
@@ -87,22 +99,27 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: var(--bottom-nav-pad-y) 0 10px;
+  padding: var(--bottom-nav-pad-y) 0 calc(10px + var(--safe-bottom));
   height: var(--bottom-nav-height);
+  box-sizing: border-box;
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 20;
 }
 .bottom-nav-inner {
   width: 100%;
   margin: 0 var(--bottom-nav-side);
   height: 100%;
   background: #fff;
-  border-radius: 28rpx 28rpx 0 0;
+  /* 椭圆/胶囊外壳 */
+  border-radius: 9999rpx;
   box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.08);
   display: flex;
   align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .nav-item {
   flex: 1;

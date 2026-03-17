@@ -13,11 +13,18 @@ Page({
       { id: uid(), role: 'ai', text: '你好！我是你的专属 AI 导游。我已学习了园区最新的动态和规则，有什么可以帮你的吗？' }
     ],
     sending: false,
-    scrollTop: 0,
+    scrollIntoView: '',
+    listPaddingBottom: 0,
   },
 
   onShow() {
     ensureLogin().catch(() => {})
+    this.updateBottomInset()
+    this.scrollToBottom()
+  },
+
+  onReady() {
+    this.updateBottomInset()
   },
 
   onInput(e) {
@@ -32,9 +39,32 @@ Page({
   },
 
   append(role, text) {
-    const next = (this.data.messages || []).concat([{ id: uid(), role, text }])
-    this.setData({ messages: next })
-    this.setData({ scrollTop: next.length * 9999 })
+    const msgId = uid()
+    const next = (this.data.messages || []).concat([{ id: msgId, role, text }])
+    this.setData({ messages: next }, () => this.scrollToBottom())
+  },
+
+  scrollToBottom() {
+    // 通过两次 setData 触发 scroll-into-view，即使目标 id 不变也能滚动
+    this.setData({ scrollIntoView: '' }, () => {
+      if (typeof wx !== 'undefined' && wx.nextTick) {
+        wx.nextTick(() => this.setData({ scrollIntoView: 'chat-bottom' }))
+      } else {
+        this.setData({ scrollIntoView: 'chat-bottom' })
+      }
+    })
+  },
+
+  updateBottomInset() {
+    const q = wx.createSelectorQuery().in(this)
+    q.select('.bottom-area').boundingClientRect()
+    q.select('.bottom-nav').boundingClientRect()
+    q.exec((res) => {
+      const bottomAreaRect = res && res[0]
+      const bottomNavRect = res && res[1]
+      const pad = Math.ceil(((bottomAreaRect && bottomAreaRect.height) || 0) + ((bottomNavRect && bottomNavRect.height) || 0) + 16)
+      if (pad && pad !== this.data.listPaddingBottom) this.setData({ listPaddingBottom: pad })
+    })
   },
 
   onSend() {
