@@ -1,0 +1,43 @@
+<navigation-bar title="订单详情" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="page" scroll-y="{{true}}">
+  <view class="container">
+    <view class="card" wx:if="{{order}}">
+      <view class="row">
+        <view class="label">订单号</view>
+        <view class="value mono">{{order.orderNo}}</view>
+      </view>
+      <view class="row">
+        <view class="label">状态</view>
+        <view class="value strong">{{statusText(order.status)}}</view>
+      </view>
+      <view class="row">
+        <view class="label">入园日期</view>
+        <view class="value">{{order.visitDate}}</view>
+      </view>
+      <view class="row">
+        <view class="label">总金额</view>
+        <view class="value price">￥{{order.totalAmount}}</view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="subTitle">票种明细</view>
+      <view class="ditem" wx:for="{{order.details}}" wx:key="ticketType">
+        <view class="dname">{{ticketTypeText(item.ticketType)}}</view>
+        <view class="dmeta">￥{{item.unitPrice}} × {{item.quantity}}（已核销 {{item.usedQuantity}}）</view>
+        <view class="dprice">￥{{item.subTotal}}</view>
+      </view>
+
+      <view class="actions">
+        <button type="primary" bindtap="onPay" wx:if="{{order.status===0}}" loading="{{paying}}">立即支付</button>
+        <button class="ghost" bindtap="onCancel" wx:if="{{order.status===0}}" loading="{{canceling}}">取消订单</button>
+      </view>
+    </view>
+
+    <view class="empty" wx:else>加载中…</view>
+  </view>
+</scroll-view>
+
+<!--pages/order/detail.wxml-->
+<text>pages/order/detail.wxml</text>

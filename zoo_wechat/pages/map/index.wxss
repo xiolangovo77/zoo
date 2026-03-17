@@ -1,0 +1,39 @@
+.page {
+  min-height: 100vh;
+  background: #f6f7fb;
+}
+.container {
+  padding: 24rpx;
+}
+.card {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 22rpx;
+}
+.title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111;
+}
+.desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #888;
+  line-height: 1.5;
+}
+.placeholder {
+  margin-top: 18rpx;
+  height: 520rpx;
+  border-radius: 18rpx;
+  background: #f6f7fb;
+  border: 2rpx dashed #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* pages/map/index.wxss */

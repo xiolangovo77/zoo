@@ -1,0 +1,218 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f7fb;
+}
+.chat-list {
+  flex: 1;
+  padding: 20rpx;
+  padding-bottom: calc(var(--bottom-nav-height) + 220rpx);
+  box-sizing: border-box;
+}
+.bottom-area {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bottom-nav-height) + 12rpx);
+  background: #f6f7fb;
+  z-index: 10;
+}
+.msg {
+  display: flex;
+  margin-bottom: 14rpx;
+}
+.msg-user {
+  justify-content: flex-end;
+}
+.msg-ai {
+  justify-content: flex-start;
+}
+.bubble {
+  max-width: 74%;
+  padding: 18rpx 18rpx;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.msg-user .bubble {
+  background: #16c172;
+  color: #fff;
+}
+.msg-ai .bubble {
+  background: #fff;
+  color: #111;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.06);
+}
+
+.quick {
+  padding: 10rpx 20rpx 0;
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+.chip {
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  color: #16c172;
+  font-size: 24rpx;
+  border: 1px solid rgba(22,193,114,0.25);
+}
+
+.input-bar {
+  padding: 12rpx 20rpx;
+  display: flex;
+  gap: 12rpx;
+  align-items: center;
+  box-sizing: border-box;
+}
+.ipt {
+  flex: 1;
+  height: 76rpx;
+  background: #fff;
+  border-radius: 14rpx;
+  padding: 0 16rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.06);
+}
+.send {
+  height: 76rpx;
+  line-height: 76rpx;
+}
+
+/* 底部导航 - 与首页一致 */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--bottom-nav-pad-y) 0 10px;
+  height: var(--bottom-nav-height);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bottom-nav-inner {
+  width: 100%;
+  margin: 0 var(--bottom-nav-side);
+  height: 100%;
+  background: #fff;
+  border-radius: 28rpx 28rpx 0 0;
+  box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+.nav-icon-wrap {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-icon {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  color: #9aa0a6;
+  transition: color 0.2s ease;
+}
+.nav-item.active .nav-icon {
+  color: #16c172;
+}
+.nav-text {
+  font-size: 22rpx;
+  color: #999;
+  font-weight: 500;
+}
+.nav-item.active .nav-text {
+  color: #16c172;
+  font-weight: 700;
+}
+
+/* 首页（小房子） */
+.nav-icon-home::before {
+  content: "";
+  position: absolute;
+  left: 10rpx;
+  bottom: 6rpx;
+  width: 24rpx;
+  height: 18rpx;
+  border: 3rpx solid currentColor;
+  border-top: 0;
+  border-radius: 3rpx;
+  box-sizing: border-box;
+}
+.nav-icon-home::after {
+  content: "";
+  position: absolute;
+  left: 6rpx;
+  top: 6rpx;
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 16rpx solid currentColor;
+}
+
+/* AI 识物（相机） */
+.nav-icon-camera::before {
+  content: "";
+  position: absolute;
+  left: 7rpx;
+  top: 12rpx;
+  width: 30rpx;
+  height: 20rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 6rpx;
+  box-sizing: border-box;
+}
+.nav-icon-camera::after {
+  content: "";
+  position: absolute;
+  left: 16rpx;
+  top: 16rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.nav-item.active .nav-icon-camera::before {
+  box-shadow: 0 0 0 2rpx rgba(22,193,114,0.12);
+}
+
+/* 智能伴游（聊天气泡） */
+.nav-icon-chat::before {
+  content: "";
+  position: absolute;
+  left: 7rpx;
+  top: 10rpx;
+  width: 30rpx;
+  height: 20rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+.nav-icon-chat::after {
+  content: "";
+  position: absolute;
+  left: 14rpx;
+  top: 26rpx;
+  width: 0;
+  height: 0;
+  border: 8rpx solid transparent;
+  border-top-color: currentColor;
+  border-right: 0;
+  transform: skewX(-18deg);
+}
+

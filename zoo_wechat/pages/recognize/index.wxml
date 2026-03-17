@@ -1,0 +1,42 @@
+<navigation-bar title="多模态动物图鉴" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page">
+  <scroll-view class="body" scroll-y="{{true}}">
+    <view class="container">
+      <view class="hint">拍一拍，听听动物怎么介绍自己</view>
+
+      <view class="upload-box" bindtap="onChoose">
+        <view class="upload-text">点击拍摄 / 上传照片</view>
+      </view>
+
+      <image class="preview" wx:if="{{localPath}}" src="{{localPath}}" mode="aspectFill"></image>
+
+      <view class="result-card" wx:if="{{resultText}}">
+        <view class="result-title">{{resultTitle}}</view>
+        <view class="result-text">{{resultText}}</view>
+      </view>
+
+      <view class="actions">
+        <button type="primary" bindtap="onChoose" loading="{{loading}}">重新选择</button>
+        <button bindtap="onClear" disabled="{{!localPath && !resultText}}">清空</button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="bottom-nav-inner">
+      <view class="nav-item" bindtap="goHome">
+        <view class="nav-icon-wrap"><view class="nav-icon nav-icon-home"></view></view>
+        <view class="nav-text">首页</view>
+      </view>
+      <view class="nav-item active">
+        <view class="nav-icon-wrap"><view class="nav-icon nav-icon-camera active"></view></view>
+        <view class="nav-text">AI识物</view>
+      </view>
+      <view class="nav-item" bindtap="goChat">
+        <view class="nav-icon-wrap"><view class="nav-icon nav-icon-chat"></view></view>
+        <view class="nav-text">智能伴游</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<navigation-bar title="园区通知" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="page" scroll-y="{{true}}">
+  <view class="container">
+    <view class="hint">显示当前有效通知（limit=-1）</view>
+
+    <view class="list">
+      <view class="empty" wx:if="{{!notices.length}}">暂无有效通知</view>
+      <view class="item" wx:for="{{notices}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="title">{{item.title}}</view>
+        <view class="meta">
+          <text class="tag" wx:if="{{item.level===3}}">紧急</text>
+          <text class="tag warn" wx:elif="{{item.level===2}}">重要</text>
+          <text class="tag ok" wx:else>普通</text>
+          <text class="time">生效：{{item.startTime || '—'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<!--pages/notice/list.wxml-->
+<text>pages/notice/list.wxml</text>

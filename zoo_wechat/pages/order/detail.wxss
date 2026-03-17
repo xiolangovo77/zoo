@@ -1,0 +1,87 @@
+.page {
+  min-height: 100vh;
+  background: #f6f7fb;
+}
+.container {
+  padding: 24rpx;
+}
+.card {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 18rpx;
+}
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10rpx 0;
+}
+.label {
+  color: #666;
+  font-size: 24rpx;
+}
+.value {
+  color: #111;
+  font-size: 26rpx;
+}
+.value.strong {
+  color: #16c172;
+  font-weight: 800;
+}
+.value.price {
+  font-size: 34rpx;
+  font-weight: 900;
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+.divider {
+  height: 1px;
+  background: #f1f1f1;
+  margin: 14rpx 0;
+}
+.subTitle {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10rpx;
+}
+.ditem {
+  padding: 12rpx 0;
+  border-top: 1px solid #f1f1f1;
+}
+.dname {
+  font-size: 28rpx;
+  font-weight: 650;
+  color: #111;
+}
+.dmeta {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #888;
+}
+.dprice {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #111;
+  font-weight: 800;
+}
+.actions {
+  margin-top: 16rpx;
+  display: flex;
+  gap: 14rpx;
+}
+.actions button {
+  flex: 1;
+}
+.ghost {
+  border: 1px solid #ddd;
+}
+.empty {
+  padding: 60rpx 20rpx;
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* pages/order/detail.wxss */

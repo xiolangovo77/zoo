@@ -1,0 +1,64 @@
+<navigation-bar title="快速购票" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="page" scroll-y="{{true}}">
+  <view class="container">
+    <view class="card">
+      <view class="row">
+        <view class="label">入园日期</view>
+        <picker mode="date" value="{{visitDate}}" bindchange="onDate">
+          <view class="picker">{{visitDate}}</view>
+        </picker>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="ticket-row">
+        <view class="t-left">
+          <view class="t-title">成人票</view>
+          <view class="t-sub">￥{{prices.adult}}</view>
+        </view>
+        <view class="step">
+          <button size="mini" bindtap="dec" data-key="adult" disabled="{{qty.adult<=0}}">-</button>
+          <view class="num">{{qty.adult}}</view>
+          <button size="mini" bindtap="inc" data-key="adult">+</button>
+        </view>
+      </view>
+
+      <view class="ticket-row">
+        <view class="t-left">
+          <view class="t-title">儿童票</view>
+          <view class="t-sub">￥{{prices.child}}</view>
+        </view>
+        <view class="step">
+          <button size="mini" bindtap="dec" data-key="child" disabled="{{qty.child<=0}}">-</button>
+          <view class="num">{{qty.child}}</view>
+          <button size="mini" bindtap="inc" data-key="child">+</button>
+        </view>
+      </view>
+
+      <view class="ticket-row">
+        <view class="t-left">
+          <view class="t-title">优待票</view>
+          <view class="t-sub">￥{{prices.special}}</view>
+        </view>
+        <view class="step">
+          <button size="mini" bindtap="dec" data-key="special" disabled="{{qty.special<=0}}">-</button>
+          <view class="num">{{qty.special}}</view>
+          <button size="mini" bindtap="inc" data-key="special">+</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="footer">
+      <view class="total">
+        <view class="total-label">合计</view>
+        <view class="total-price">￥{{totalAmount}}</view>
+      </view>
+      <button type="primary" bindtap="onSubmit" loading="{{loading}}" disabled="{{totalAmount<=0}}">提交订单</button>
+      <button class="ghost" bindtap="goOrders">历史订单</button>
+    </view>
+  </view>
+</scroll-view>
+
+<!--pages/order/ticket.wxml-->
+<text>pages/order/ticket.wxml</text>

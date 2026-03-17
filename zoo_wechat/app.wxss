@@ -1,10 +1,19 @@
 /**app.wxss**/
-.container {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 200rpx 0;
-  box-sizing: border-box;
-} 
+page {
+  --safe-bottom: env(safe-area-inset-bottom);
+  --bottom-nav-base-height: 104rpx;
+  --bottom-nav-gap: 24rpx;
+  --bottom-nav-side: 16rpx;
+  --bottom-nav-pad-y: 8rpx;
+  --bottom-nav-height: calc(var(--bottom-nav-base-height) + var(--safe-bottom));
+}
+
+.page {
+  min-height: 100vh;
+  background: #f6f7fb;
+}
+.card {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 18rpx;
+}

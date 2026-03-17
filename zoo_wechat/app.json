@@ -1,6 +1,14 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/index/index",
+    "pages/recognize/index",
+    "pages/chat/index",
+    "pages/notice/list",
+    "pages/notice/detail",
+    "pages/order/ticket",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/map/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

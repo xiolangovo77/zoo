@@ -1,0 +1,42 @@
+<navigation-bar title="智能伴游" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="page">
+  <scroll-view class="chat-list" scroll-y="{{true}}" scroll-with-animation="{{true}}" scroll-top="{{scrollTop}}">
+    <view wx:for="{{messages}}" wx:key="id" class="{{item.role === 'user' ? 'msg msg-user' : 'msg msg-ai'}}">
+      <view class="bubble">{{item.text}}</view>
+    </view>
+    <view class="msg msg-ai" wx:if="{{sending}}">
+      <view class="bubble">正在思考…</view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-area">
+    <view class="input-bar">
+      <input class="ipt" placeholder="输入你的问题…" value="{{input}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" />
+      <button class="send" size="mini" type="primary" bindtap="onSend" disabled="{{!input || sending}}">发送</button>
+    </view>
+    <view class="quick">
+      <view class="chip" bindtap="onQuick" data-text="动物园什么时候开放？">动物园开放时间</view>
+      <view class="chip" bindtap="onQuick" data-text="今天有海豚表演吗？">今天有海豚表演吗？</view>
+      <view class="chip" bindtap="onQuick" data-text="今天有哪些演出？">今日演出</view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="bottom-nav-inner">
+      <view class="nav-item" bindtap="goHome">
+        <view class="nav-icon-wrap"><view class="nav-icon nav-icon-home"></view></view>
+        <view class="nav-text">首页</view>
+      </view>
+      <view class="nav-item" bindtap="goRecognize">
+        <view class="nav-icon-wrap"><view class="nav-icon nav-icon-camera"></view></view>
+        <view class="nav-text">AI识物</view>
+      </view>
+      <view class="nav-item active">
+        <view class="nav-icon-wrap"><view class="nav-icon nav-icon-chat active"></view></view>
+        <view class="nav-text">智能伴游</view>
+      </view>
+    </view>
+  </view>
+</view>
+

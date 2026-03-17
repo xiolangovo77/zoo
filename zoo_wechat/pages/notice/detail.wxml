@@ -1,0 +1,23 @@
+<navigation-bar title="通知详情" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="page" scroll-y="{{true}}">
+  <view class="container">
+    <view class="card" wx:if="{{notice}}">
+      <view class="title">{{notice.title}}</view>
+      <view class="meta">
+        <text class="tag" wx:if="{{notice.level===3}}">紧急</text>
+        <text class="tag warn" wx:elif="{{notice.level===2}}">重要</text>
+        <text class="tag ok" wx:else>普通</text>
+        <text class="time">生效：{{notice.startTime || '—'}}</text>
+      </view>
+      <view class="content">{{notice.content}}</view>
+    </view>
+
+    <view class="empty" wx:else>
+      找不到该通知（可能已失效）。
+    </view>
+  </view>
+</scroll-view>
+
+<!--pages/notice/detail.wxml-->
+<text>pages/notice/detail.wxml</text>

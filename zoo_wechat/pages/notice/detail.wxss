@@ -1,0 +1,57 @@
+.page {
+  min-height: 100vh;
+  background: #f6f7fb;
+}
+.container {
+  padding: 24rpx;
+}
+.card {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 22rpx;
+}
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #111;
+}
+.meta {
+  margin-top: 14rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 10rpx;
+  background: rgba(0,0,0,0.06);
+  color: #666;
+}
+.tag.ok {
+  background: rgba(22,193,114,0.12);
+  color: #16c172;
+}
+.tag.warn {
+  background: rgba(255,152,0,0.14);
+  color: #ff9800;
+}
+.time {
+  font-size: 22rpx;
+  color: #888;
+}
+.content {
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #222;
+  white-space: pre-wrap;
+}
+.empty {
+  padding: 60rpx 20rpx;
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* pages/notice/detail.wxss */

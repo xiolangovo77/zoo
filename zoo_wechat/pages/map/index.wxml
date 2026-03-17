@@ -1,0 +1,16 @@
+<navigation-bar title="园区地图" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="page" scroll-y="{{true}}">
+  <view class="container">
+    <view class="card">
+      <view class="title">手绘导览地图</view>
+      <view class="desc">当前版本仅展示。后续我会按管理端实现，把地图素材/点位叠加进来。</view>
+      <view class="placeholder">
+        <view class="ph-text">暂无地图素材</view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<!--pages/map/index.wxml-->
+<text>pages/map/index.wxml</text>

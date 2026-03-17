@@ -1,0 +1,200 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f7fb;
+}
+.body {
+  flex: 1;
+}
+.container {
+  padding: 24rpx;
+  padding-bottom: calc(var(--bottom-nav-height) + var(--bottom-nav-gap));
+}
+.hint {
+  font-size: 24rpx;
+  color: #888;
+  margin: 6rpx 0 16rpx;
+}
+.upload-box {
+  height: 260rpx;
+  border-radius: 18rpx;
+  border: 2rpx dashed rgba(22,193,114,0.45);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upload-text {
+  color: #16c172;
+  font-size: 28rpx;
+  font-weight: 650;
+}
+.preview {
+  margin-top: 16rpx;
+  width: 100%;
+  height: 360rpx;
+  border-radius: 18rpx;
+}
+.result-card {
+  margin-top: 16rpx;
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 18rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.06);
+}
+.result-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111;
+}
+.result-text {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #222;
+  white-space: pre-wrap;
+}
+.actions {
+  margin-top: 18rpx;
+  display: flex;
+  gap: 16rpx;
+}
+.actions button {
+  flex: 1;
+}
+
+/* 底部导航 - 与首页一致 */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--bottom-nav-pad-y) 0 10px;
+  height: var(--bottom-nav-height);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bottom-nav-inner {
+  width: 100%;
+  margin: 0 var(--bottom-nav-side);
+  height: 100%;
+  background: #fff;
+  border-radius: 28rpx 28rpx 0 0;
+  box-shadow: 0 -8rpx 32rpx rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+.nav-icon-wrap {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-icon {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  color: #9aa0a6;
+  transition: color 0.2s ease;
+}
+.nav-item.active .nav-icon {
+  color: #16c172;
+}
+.nav-text {
+  font-size: 22rpx;
+  color: #999;
+  font-weight: 500;
+}
+.nav-item.active .nav-text {
+  color: #16c172;
+  font-weight: 700;
+}
+
+/* 首页（小房子） */
+.nav-icon-home::before {
+  content: "";
+  position: absolute;
+  left: 10rpx;
+  bottom: 6rpx;
+  width: 24rpx;
+  height: 18rpx;
+  border: 3rpx solid currentColor;
+  border-top: 0;
+  border-radius: 3rpx;
+  box-sizing: border-box;
+}
+.nav-icon-home::after {
+  content: "";
+  position: absolute;
+  left: 6rpx;
+  top: 6rpx;
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 16rpx solid currentColor;
+}
+
+/* AI 识物（相机） */
+.nav-icon-camera::before {
+  content: "";
+  position: absolute;
+  left: 7rpx;
+  top: 12rpx;
+  width: 30rpx;
+  height: 20rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 6rpx;
+  box-sizing: border-box;
+}
+.nav-icon-camera::after {
+  content: "";
+  position: absolute;
+  left: 16rpx;
+  top: 16rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.nav-item.active .nav-icon-camera::before {
+  box-shadow: 0 0 0 2rpx rgba(22,193,114,0.12);
+}
+
+/* 智能伴游（聊天气泡） */
+.nav-icon-chat::before {
+  content: "";
+  position: absolute;
+  left: 7rpx;
+  top: 10rpx;
+  width: 30rpx;
+  height: 20rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+.nav-icon-chat::after {
+  content: "";
+  position: absolute;
+  left: 14rpx;
+  top: 26rpx;
+  width: 0;
+  height: 0;
+  border: 8rpx solid transparent;
+  border-top-color: currentColor;
+  border-right: 0;
+  transform: skewX(-18deg);
+}
