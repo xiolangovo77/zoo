@@ -2,6 +2,20 @@
 <navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="container">
-    Weixin
+    <view class="title">Weixin</view>
+
+    <button class="btn" type="primary" bindtap="onGetLoginCode">
+      获取用户 code（wx.login）
+    </button>
+
+    <view class="result" wx:if="{{loginCode}}">
+      <view class="label">code：</view>
+      <view class="code">{{loginCode}}</view>
+      <button class="btn-ghost" size="mini" bindtap="onCopyLoginCode">复制 code</button>
+    </view>
+
+    <view class="error" wx:if="{{loginError}}">
+      {{loginError}}
+    </view>
   </view>
 </scroll-view>

@@ -26,6 +26,8 @@ public class AiCodeHelperServiceFactory {
         return AiServices.builder(AiCodeHelperService.class)
                 .chatModel(qwenChatModel)
                 .streamingChatModel(qwenStreamingChatModel)
+                .chatMemory(MessageWindowChatMemory.withMaxMessages(10))
+                .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10))
                 .contentRetriever(contentRetriever)
                 .build();
     }

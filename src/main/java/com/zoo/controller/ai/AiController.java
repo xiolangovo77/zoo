@@ -56,9 +56,9 @@ public class AiController {
         return emitter;
     }
 
-    @GetMapping("/rag")
-    public Result<String> test(@RequestParam String message) {
-        log.info("用户的问题是: {}", message);
-        return Result.success(aiCodeHelperService.chatWithRag(message));
+    @GetMapping("/chat")
+    public Result<String> chatWithAI(int userId, String message) {
+        log.info("用户{}的问题是: {}",userId, message);
+        return Result.success(aiCodeHelperService.chatWithAI(userId,message));
     }
 }
