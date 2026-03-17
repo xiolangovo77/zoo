@@ -7,18 +7,41 @@ function formatDateYYYYMMDD(d) {
   return `${y}-${m}-${day}`
 }
 
+function formatTimeHHmm(t) {
+  if (!t) return ''
+  if (typeof t === 'string') return t
+  const hour = t.hour
+  const minute = t.minute
+  if (typeof hour === 'number' && typeof minute === 'number') {
+    return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
+  }
+  return ''
+}
+
 Page({
   data: {
     today: '',
     notices: [],
     schedules: [],
     loading: false,
+    noticeCurrent: 0,
   },
 
   onLoad() {
     const today = formatDateYYYYMMDD(new Date())
     this.setData({ today })
     this.refreshAll()
+  },
+
+  onNoticeSwiperChange(e) {
+    const current = e.detail && e.detail.current
+    if (typeof current === 'number') this.setData({ noticeCurrent: current })
+  },
+
+  onNoticeDotTap(e) {
+    const index = e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.index
+    const n = typeof index === 'number' ? index : parseInt(index, 10)
+    if (!isNaN(n)) this.setData({ noticeCurrent: n })
   },
 
   onPullDownRefresh() {
@@ -40,7 +63,10 @@ Page({
       method: 'GET',
       data: { limit: 5 },
       showLoading: false,
-    }).then((list) => this.setData({ notices: Array.isArray(list) ? list : [] }))
+    }).then((list) => {
+      const notices = Array.isArray(list) ? list : []
+      this.setData({ notices, noticeCurrent: 0 })
+    })
   },
 
   fetchSchedules() {
@@ -49,7 +75,17 @@ Page({
       method: 'GET',
       data: { date: this.data.today },
       showLoading: false,
-    }).then((list) => this.setData({ schedules: Array.isArray(list) ? list : [] }))
+    }).then((list) => {
+      const schedules = (Array.isArray(list) ? list : []).map((it) => {
+        const start = formatTimeHHmm(it && it.startTime)
+        const end = formatTimeHHmm(it && it.endTime)
+        return Object.assign({}, it, {
+          startTimeText: start || '—',
+          endTimeText: end || '—',
+        })
+      })
+      this.setData({ schedules })
+    })
   },
 
   goNoticeList() {

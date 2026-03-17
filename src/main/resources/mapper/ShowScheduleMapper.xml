@@ -55,7 +55,7 @@
         SELECT * FROM show_schedule
         WHERE is_deleted = 0
           AND show_date = #{showDate}
-        ORDER BY show_code ASC, start_time ASC
+        ORDER BY start_time ASC
     </select>
 
 </mapper>

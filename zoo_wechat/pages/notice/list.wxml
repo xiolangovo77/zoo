@@ -2,7 +2,6 @@
 
 <scroll-view class="page" scroll-y="{{true}}">
   <view class="container">
-    <view class="hint">显示当前有效通知（limit=-1）</view>
 
     <view class="list">
       <view class="empty" wx:if="{{!notices.length}}">暂无有效通知</view>

@@ -30,31 +30,6 @@ page {
   opacity: 0.95;
 }
 
-.notice-strip {
-  margin-top: 16rpx;
-  padding: 18rpx 18rpx;
-  border-radius: 16rpx;
-  background: #fff8e1;
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-}
-.notice-dot {
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  background: #ff9800;
-  flex: none;
-}
-.notice-text {
-  font-size: 26rpx;
-  color: #7a4b00;
-  flex: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 .card-row {
   margin-top: 16rpx;
   display: flex;
@@ -126,6 +101,9 @@ page {
   font-size: 22rpx;
   color: #888;
 }
+.li-main > .li-title {
+  margin-bottom: 0;
+}
 .li-right {
   margin-left: 16rpx;
   text-align: right;
@@ -143,6 +121,66 @@ page {
 }
 .li-status.ok { color: #16c172; }
 .li-status.warn { color: #ff9800; }
+
+/* 最新通知 - 单行轮播 */
+.notice-swiper-wrap {
+  position: relative;
+  min-height: 88rpx;
+}
+.notice-swiper-empty {
+  padding: 18rpx 0;
+}
+.notice-swiper {
+  height: 88rpx;
+}
+.notice-swiper-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8rpx;
+  height: 100%;
+  box-sizing: border-box;
+}
+.notice-swiper-line {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  color: #111;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.notice-swiper-meta {
+  flex: none;
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: #888;
+  white-space: nowrap;
+}
+.notice-swiper-content {
+  max-width: 260rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.notice-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+.notice-dot-item {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #e0e0e0;
+  transition: background 0.2s;
+}
+.notice-dot-item.active {
+  background: #16c172;
+  width: 24rpx;
+  border-radius: 6rpx;
+}
 
 .notice-item {
   padding: 16rpx 0;
