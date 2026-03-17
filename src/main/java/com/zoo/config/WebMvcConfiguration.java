@@ -1,6 +1,7 @@
 package com.zoo.config;
 
 import com.zoo.interceptor.JwtTokenAdminInterceptor;
+import com.zoo.interceptor.JwtTokenUserInterceptor;
 import com.zoo.json.JacksonObjectMapper;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -25,6 +26,8 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
     @Resource
     private JwtTokenAdminInterceptor jwtTokenAdminInterceptor;
 
+    @Resource
+    private JwtTokenUserInterceptor jwtTokenUserInterceptor;
     /**
      * 注册自定义拦截器
      *
@@ -35,6 +38,9 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
         registry.addInterceptor(jwtTokenAdminInterceptor)
                 .addPathPatterns("/admin/**")
                 .excludePathPatterns("/admin/sys/user/login");
+        registry.addInterceptor(jwtTokenUserInterceptor)
+                .addPathPatterns("/user/**")
+                .excludePathPatterns("/user/user/login");
     }
 
     /**

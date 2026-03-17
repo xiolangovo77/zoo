@@ -49,9 +49,9 @@ zoo:
   alimodel:
     api-key: ${zoo.alimodel.api-key}
     vision-model-name: ${zoo.alimodel.vision-model-name}
-  wxchat:
-    app-id: ${zoo.wxchat.app-id}
-    secret: ${zoo.wxchat.app-secret}
+  wechat:
+    app-id: ${zoo.wechat.app-id}
+    app-secret: ${zoo.wechat.app-secret}
   jwt:
     # 设置jwt签名加密时使用的秘钥
     admin-secret-key: lxh
@@ -59,6 +59,12 @@ zoo:
     admin-ttl: 7200000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
+    # 设置jwt签名加密时使用的秘钥
+    user-secret-key: lxh
+    # 设置jwt过期时间
+    user-ttl: 7200000
+    # 设置前端传递过来的令牌名称
+    user-token-name: authentication
 
 langchain4j:
   community:

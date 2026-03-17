@@ -65,8 +65,8 @@ CREATE TABLE `chat_memory` (
 -- 3. 游客端基础业务表
 -- ==========================================================
 
-DROP TABLE IF EXISTS `tourist`;
-CREATE TABLE `tourist` (
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE `user` (
                            `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '游客 ID',
                            `openid` VARCHAR(128) NOT NULL COMMENT '微信小程序 OpenID',
                            `nickname` VARCHAR(64) DEFAULT NULL COMMENT '游客昵称',
@@ -82,7 +82,7 @@ DROP TABLE IF EXISTS `ticket_order`;
 CREATE TABLE `ticket_order` (
                                 `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '订单 ID',
                                 `order_no` VARCHAR(64) NOT NULL COMMENT '业务订单号',
-                                `tourist_id` BIGINT NOT NULL COMMENT '购买人 (逻辑关联 tourist 表)',
+                                `user_id` BIGINT NOT NULL COMMENT '购买人 (逻辑关联 user 表)',
                                 `total_amount` DECIMAL(10,2) NOT NULL COMMENT '订单总支付金额',
                                 `visit_date` DATE NOT NULL COMMENT '预约入园日期',
                                 `status` TINYINT DEFAULT 0 COMMENT '状态：0-待支付, 1-已支付, 2-已部分入园, 3-已全部入园, 4-已退款',
@@ -91,7 +91,7 @@ CREATE TABLE `ticket_order` (
                                 `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
                                 PRIMARY KEY (`id`),
                                 UNIQUE KEY `uk_order_no` (`order_no`) COMMENT '订单号必须全局唯一',
-                                INDEX `idx_tourist_id` (`tourist_id`) COMMENT '游客查询自己的历史订单',
+                                INDEX `idx_user_id` (`user_id`) COMMENT '游客查询自己的历史订单',
                                 INDEX `idx_visit_date` (`visit_date`) COMMENT '后台经常按日期统计入园人数和财务报表'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='门票订单主表';
 

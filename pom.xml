@@ -183,6 +183,14 @@
 			<artifactId>langchain4j-qdrant</artifactId>
 			<version>0.36.2</version>
 		</dependency>
+
+<!--	fastjson -->
+		<dependency>
+			<groupId>com.alibaba</groupId>
+			<artifactId>fastjson</artifactId>
+			<version>1.2.83</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
