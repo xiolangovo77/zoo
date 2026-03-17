@@ -23,4 +23,5 @@ public class OrderDetailItemVO {
 
     @Schema(description = "已核销数量")
     private Integer usedQuantity;
+
 }

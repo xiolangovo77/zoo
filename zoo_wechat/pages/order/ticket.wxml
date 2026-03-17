@@ -1,5 +1,10 @@
 <navigation-bar title="快速购票" back="{{true}}" color="black" background="#FFF"></navigation-bar>
 
+<view class="orderTabs">
+  <view class="orderTab orderTabActive">当前订单</view>
+  <view class="orderTab" bindtap="goOrders">历史订单</view>
+</view>
+
 <scroll-view class="page" scroll-y="{{true}}">
   <view class="container">
     <view class="card">
@@ -55,10 +60,7 @@
         <view class="total-price">￥{{totalAmount}}</view>
       </view>
       <button type="primary" bindtap="onSubmit" loading="{{loading}}" disabled="{{totalAmount<=0}}">提交订单</button>
-      <button class="ghost" bindtap="goOrders">历史订单</button>
     </view>
   </view>
 </scroll-view>
 
-<!--pages/order/ticket.wxml-->
-<text>pages/order/ticket.wxml</text>

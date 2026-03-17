@@ -9,7 +9,7 @@
       </view>
       <view class="row">
         <view class="label">状态</view>
-        <view class="value strong">{{statusText(order.status)}}</view>
+        <view class="value strong">{{order.statusLabel}}</view>
       </view>
       <view class="row">
         <view class="label">入园日期</view>
@@ -30,14 +30,11 @@
       </view>
 
       <view class="actions">
-        <button type="primary" bindtap="onPay" wx:if="{{order.status===0}}" loading="{{paying}}">立即支付</button>
-        <button class="ghost" bindtap="onCancel" wx:if="{{order.status===0}}" loading="{{canceling}}">取消订单</button>
+        <button type="primary" bindtap="onPay" wx:if="{{order.status==0}}" loading="{{paying}}">立即支付</button>
+        <button class="ghost" bindtap="onCancel" wx:if="{{order.status==0}}" loading="{{canceling}}">取消订单</button>
       </view>
     </view>
 
     <view class="empty" wx:else>加载中…</view>
   </view>
 </scroll-view>
-
-<!--pages/order/detail.wxml-->
-<text>pages/order/detail.wxml</text>

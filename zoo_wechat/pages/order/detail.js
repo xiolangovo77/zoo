@@ -1,5 +1,18 @@
 const { request } = require('../../utils/request')
 
+function getStatusLabel(status) {
+  const s = Number(status)
+  const map = {
+    0: '待支付',
+    1: '已支付',
+    2: '已部分入园',
+    3: '已全部入园',
+    4: '已退款',
+    5: '已取消',
+  }
+  return Number.isNaN(s) ? '未知' : map[s] || '未知'
+}
+
 Page({
   data: {
     orderNo: '',
@@ -18,13 +31,22 @@ Page({
     const orderNo = this.data.orderNo
     if (!orderNo) return Promise.resolve()
     return request({
-      url: '/user/order/detail',
+      url: '/user/order/detail?orderNo=' + encodeURIComponent(orderNo),
       method: 'GET',
-      data: { orderNo },
+      data: {},
       showLoading: true,
       loadingText: '加载中',
     })
-      .then((vo) => this.setData({ order: vo || null }))
+      .then((vo) => {
+        const order = vo
+          ? {
+              ...vo,
+              status: typeof vo.status === 'undefined' || vo.status === null ? vo.status : Number(vo.status),
+              statusLabel: getStatusLabel(vo.status),
+            }
+          : null
+        this.setData({ order })
+      })
       .catch((e) => wx.showToast({ title: (e && e.msg) || e.message || '加载失败', icon: 'none' }))
   },
 
@@ -33,9 +55,9 @@ Page({
     const orderNo = this.data.orderNo
     this.setData({ paying: true })
     request({
-      url: '/user/order/pay',
+      url: '/user/order/pay?orderNo=' + encodeURIComponent(orderNo),
       method: 'POST',
-      data: { orderNo },
+      data: {},
       showLoading: true,
       loadingText: '支付中',
     })
@@ -58,9 +80,9 @@ Page({
         if (!res || !res.confirm) return
         this.setData({ canceling: true })
         request({
-          url: '/user/order/cancel',
+          url: '/user/order/cancel?orderNo=' + encodeURIComponent(orderNo),
           method: 'POST',
-          data: { orderNo },
+          data: {},
           showLoading: true,
           loadingText: '处理中',
         })
@@ -74,87 +96,10 @@ Page({
     })
   },
 
-  statusText(status) {
-    const map = {
-      0: '待支付',
-      1: '已支付',
-      2: '已部分入园',
-      3: '已全部入园',
-      4: '已退款',
-      5: '已取消',
-    }
-    return map[status] || '未知'
-  },
+  statusText: getStatusLabel,
 
   ticketTypeText(t) {
     const map = { 1: '成人票', 2: '儿童票', 3: '优待票' }
     return map[t] || `票种${t}`
   },
-})
-
-// pages/order/detail.js
-Page({
-
-  /**
-   * 页面的初始数据
-   */
-  data: {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-
-  }
 })

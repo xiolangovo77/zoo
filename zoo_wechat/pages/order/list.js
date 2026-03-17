@@ -1,5 +1,18 @@
 const { request } = require('../../utils/request')
 
+function getStatusLabel(status) {
+  const s = Number(status)
+  const map = {
+    0: '待支付',
+    1: '已支付',
+    2: '已部分入园',
+    3: '已全部入园',
+    4: '已退款',
+    5: '已取消',
+  }
+  return Number.isNaN(s) ? '未知' : map[s] || '未知'
+}
+
 Page({
   data: {
     page: 1,
@@ -36,7 +49,12 @@ Page({
       .then((pageResult) => {
         const total = pageResult && pageResult.total
         const records = (pageResult && pageResult.records) || []
-        const nextList = this.data.orders.concat(Array.isArray(records) ? records : [])
+        const normalized = (Array.isArray(records) ? records : []).map((it) => ({
+          ...it,
+          status: typeof it?.status === 'undefined' || it?.status === null ? it?.status : Number(it.status),
+          statusLabel: getStatusLabel(it?.status),
+        }))
+        const nextList = this.data.orders.concat(normalized)
         const noMore = typeof total === 'number' ? nextList.length >= total : records.length < pageSize
         this.setData({ orders: nextList, page: page + 1, noMore })
       })
@@ -50,82 +68,9 @@ Page({
     wx.navigateTo({ url: `/pages/order/detail?orderNo=${orderNo}` })
   },
 
-  statusText(status) {
-    const map = {
-      0: '待支付',
-      1: '已支付',
-      2: '已部分入园',
-      3: '已全部入园',
-      4: '已退款',
-      5: '已取消',
-    }
-    return map[status] || '未知'
-  },
-})
-
-// pages/order/list.js
-Page({
-
-  /**
-   * 页面的初始数据
-   */
-  data: {
-
+  goTicket() {
+    wx.navigateTo({ url: '/pages/order/ticket' })
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-
-  }
+  statusText: getStatusLabel,
 })

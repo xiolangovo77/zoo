@@ -1,3 +1,34 @@
+.orderTabs {
+  display: flex;
+  background: #fff;
+  padding: 0 24rpx 16rpx;
+  gap: 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+.orderTab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  color: #666;
+}
+.orderTabActive {
+  color: #16c172;
+  font-weight: 700;
+  position: relative;
+}
+.orderTabActive::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background: #16c172;
+  border-radius: 2rpx;
+}
+
 .page {
   min-height: 100vh;
   background: #f6f7fb;
