@@ -1,4 +1,25 @@
+/* Skyline：page 纵向 flex，scroll-view 占满剩余高度才能滚动 */
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f7fb;
+  box-sizing: border-box;
+}
+
+.order-scroll {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+}
+
+.page-inner {
+  min-height: 100%;
+  background: #f6f7fb;
+}
+
 .orderTabs {
+  flex-shrink: 0;
   display: flex;
   background: #fff;
   padding: 0 24rpx 16rpx;
@@ -29,10 +50,6 @@
   border-radius: 2rpx;
 }
 
-.page {
-  min-height: 100vh;
-  background: #f6f7fb;
-}
 .container {
   padding: 24rpx;
 }

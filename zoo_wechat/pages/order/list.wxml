@@ -5,26 +5,35 @@
   <view class="orderTab orderTabActive">历史订单</view>
 </view>
 
-<view class="page">
-  <view class="container">
-    <view class="list">
-      <view class="empty" wx:if="{{!orders.length}}">暂无订单</view>
-      <view class="item" wx:for="{{orders}}" wx:key="orderNo" bindtap="goDetail" data-orderno="{{item.orderNo}}">
-        <view class="top">
-          <view class="no">订单号：{{item.orderNo}}</view>
-          <view class="status">{{item.statusLabel}}</view>
-        </view>
-        <view class="mid">
-          <view class="date">入园：{{item.visitDate}}</view>
-          <view class="amt">￥{{item.totalAmount}}</view>
-        </view>
-        <view class="sub">
-          <view class="subText">订单状态：{{item.statusLabel}}</view>
+<!-- Skyline 下需 scroll-view 才有纵向滚动；触底加载更多 -->
+<scroll-view
+  class="order-scroll"
+  scroll-y
+  type="list"
+  bindscrolltolower="onScrollToLower"
+  lower-threshold="120"
+>
+  <view class="page-inner">
+    <view class="container">
+      <view class="list">
+        <view class="empty" wx:if="{{!orders.length && !loadingMore}}">暂无订单</view>
+        <view class="item" wx:for="{{orders}}" wx:key="orderNo" bindtap="goDetail" data-orderno="{{item.orderNo}}">
+          <view class="top">
+            <view class="no">订单号：{{item.orderNo}}</view>
+            <view class="status">{{item.statusLabel}}</view>
+          </view>
+          <view class="mid">
+            <view class="date">入园：{{item.visitDate}}</view>
+            <view class="amt">￥{{item.totalAmount}}</view>
+          </view>
+          <view class="sub">
+            <view class="subText">订单状态：{{item.statusLabel}}</view>
+          </view>
         </view>
       </view>
-    </view>
 
-    <view class="more" wx:if="{{loadingMore}}">加载中…</view>
-    <view class="more" wx:elif="{{noMore && orders.length}}">没有更多了</view>
+      <view class="more" wx:if="{{loadingMore}}">加载中…</view>
+      <view class="more" wx:elif="{{noMore && orders.length}}">没有更多了</view>
+    </view>
   </view>
-</view>
+</scroll-view>

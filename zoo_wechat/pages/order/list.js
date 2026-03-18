@@ -72,5 +72,9 @@ Page({
     wx.redirectTo({ url: '/pages/order/ticket' })
   },
 
+  onScrollToLower() {
+    this.loadMore()
+  },
+
   statusText: getStatusLabel,
 })
