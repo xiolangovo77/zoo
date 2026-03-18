@@ -55,7 +55,12 @@ function request(options) {
         reject({ type: 'http', statusCode, msg: (body && body.msg) || '网络错误', raw: body })
       },
       fail: (err) => {
-        reject({ type: 'network', msg: (err && err.errMsg) || '网络请求失败', raw: err })
+        const code = (err && (err.errno ?? err.errCode ?? err.errcode))
+        let msg = (err && err.errMsg) || '网络请求失败'
+        if (code === -102) {
+          msg = '请求域名未配置合法域名(-102)，请见 app.js 注释或公众平台配置 request 合法域名'
+        }
+        reject({ type: 'network', msg, raw: err })
       },
       complete: () => {
         if (showLoading) wx.hideLoading()

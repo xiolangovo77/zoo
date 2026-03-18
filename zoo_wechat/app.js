@@ -1,6 +1,10 @@
 // app.js
+// 真机调试说明：手机无法访问 localhost，请将 baseUrl 改为电脑局域网 IP（如 http://192.168.1.100:8080），
+// 手机与电脑同一 WiFi。若仍报 -102，请在微信公众平台 → 开发管理 → 开发设置 → 服务器域名 → request合法域名 中
+// 添加该域名（正式需 https），或确认开发者工具 详情→本地设置 已勾选「不校验合法域名」后重新真机调试。
 App({
   globalData: {
-    baseUrl: 'http://localhost:8080'
+    // 真机调试用电脑 WLAN IP（与手机同一 WiFi）；模拟器可改回 http://localhost:8080
+    baseUrl: 'http://192.168.2.193:8080'
   }
 })

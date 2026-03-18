@@ -1,16 +1,30 @@
 <navigation-bar title="园区地图" back="{{true}}" color="black" background="#FFF"></navigation-bar>
 
-<scroll-view class="page" scroll-y="{{true}}">
-  <view class="container">
-    <view class="card">
-      <view class="title">手绘导览地图</view>
-      <view class="desc">当前版本仅展示。后续我会按管理端实现，把地图素材/点位叠加进来。</view>
-      <view class="placeholder">
-        <view class="ph-text">暂无地图素材</view>
-      </view>
+<view class="page">
+  <view class="map-wrap">
+    <map
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      show-location="{{false}}"
+      bindmarkertap="onMarkerTap"
+      bindtap="onMapTap"
+    />
+    <view wx:if="{{loading}}" class="map-mask">加载中...</view>
+    <view wx:elif="{{errMsg}}" class="map-mask">{{errMsg}}</view>
+  </view>
+
+
+  <view class="tips tips-dev">
+  </view>
+
+  <view wx:if="{{zoneList.length > 0}}" class="zone-list">
+    <view class="list-title">园区区域</view>
+    <view class="zone-item" wx:for="{{zoneList}}" wx:key="id">
+      <text class="zone-name">{{item.zoneName || '未命名'}}</text>
+      <text class="zone-coord">经度 {{item.longitude}} · 纬度 {{item.latitude}}</text>
     </view>
   </view>
-</scroll-view>
-
-<!--pages/map/index.wxml-->
-<text>pages/map/index.wxml</text>
+</view>

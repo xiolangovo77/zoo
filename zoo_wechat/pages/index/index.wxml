@@ -39,7 +39,7 @@
 
     <view class="card-row">
       <view class="card-btn" bindtap="goMap">
-        <view class="card-title">手绘导览地图</view>
+        <view class="card-title">导览地图</view>
         <view class="card-desc">园区路线一目了然</view>
       </view>
       <view class="card-btn" bindtap="goTicket">

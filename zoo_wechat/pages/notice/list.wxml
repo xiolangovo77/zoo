@@ -1,6 +1,6 @@
 <navigation-bar title="园区通知" back="{{true}}" color="black" background="#FFF"></navigation-bar>
 
-<scroll-view class="page" scroll-y="{{true}}">
+<view class="page">
   <view class="container">
 
     <view class="list">
@@ -16,7 +16,4 @@
       </view>
     </view>
   </view>
-</scroll-view>
-
-<!--pages/notice/list.wxml-->
-<text>pages/notice/list.wxml</text>
+</view>
