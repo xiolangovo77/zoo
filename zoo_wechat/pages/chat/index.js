@@ -137,10 +137,10 @@ Page({
   },
 
   goHome() {
-    wx.navigateTo({ url: '/pages/index/index' })
+    wx.reLaunch({ url: '/pages/index/index' })
   },
   goRecognize() {
-    wx.navigateTo({ url: '/pages/recognize/index' })
+    wx.reLaunch({ url: '/pages/recognize/index' })
   },
 })
 

@@ -95,7 +95,7 @@ Page({
           cancelText: '稍后',
           success: (res) => {
             if (!res || !res.confirm) {
-              wx.navigateTo({ url: '/pages/order/list' })
+              wx.redirectTo({ url: '/pages/order/list' })
               return
             }
             this.pay(orderNo)
@@ -118,13 +118,13 @@ Page({
     })
       .then(() => {
         wx.showToast({ title: '支付成功', icon: 'success' })
-        setTimeout(() => wx.navigateTo({ url: `/pages/order/detail?orderNo=${orderNo}` }), 600)
+        setTimeout(() => wx.redirectTo({ url: `/pages/order/detail?orderNo=${orderNo}` }), 600)
       })
       .catch((e) => wx.showToast({ title: (e && e.msg) || e.message || '支付失败', icon: 'none' }))
       .finally(() => wx.hideLoading())
   },
 
   goOrders() {
-    wx.navigateTo({ url: '/pages/order/list' })
+    wx.redirectTo({ url: '/pages/order/list' })
   },
 })

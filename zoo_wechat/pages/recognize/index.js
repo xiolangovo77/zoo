@@ -93,9 +93,9 @@ Page({
   },
 
   goHome() {
-    wx.navigateTo({ url: '/pages/index/index' })
+    wx.reLaunch({ url: '/pages/index/index' })
   },
   goChat() {
-    wx.navigateTo({ url: '/pages/chat/index' })
+    wx.reLaunch({ url: '/pages/chat/index' })
   },
 })

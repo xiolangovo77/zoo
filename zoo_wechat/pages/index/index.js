@@ -107,10 +107,10 @@ Page({
   },
 
   goRecognize() {
-    wx.navigateTo({ url: '/pages/recognize/index' })
+    wx.reLaunch({ url: '/pages/recognize/index' })
   },
 
   goChat() {
-    wx.navigateTo({ url: '/pages/chat/index' })
+    wx.reLaunch({ url: '/pages/chat/index' })
   },
 })

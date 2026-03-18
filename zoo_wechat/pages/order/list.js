@@ -69,7 +69,7 @@ Page({
   },
 
   goTicket() {
-    wx.navigateTo({ url: '/pages/order/ticket' })
+    wx.redirectTo({ url: '/pages/order/ticket' })
   },
 
   statusText: getStatusLabel,
