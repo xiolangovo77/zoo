@@ -9,6 +9,7 @@ Page({
     resultTitle: '',
     resultText: '',
     resultNodes: '',
+    navBarTotalPx: 88,
   },
 
   // 轻量 markdown 渲染（覆盖常见语法：标题、粗体、斜体、行内/块代码、列表、链接、换行）
@@ -90,6 +91,20 @@ Page({
     s = s.replace(/(^|[^_])_([^_\n]+)_([^_]|$)/g, '$1<em>$2</em>$3')
 
     return s
+  },
+
+  onReady() {
+    try {
+      const sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+      const dev = wx.getDeviceInfo ? wx.getDeviceInfo() : sys
+      const platform = (dev && dev.platform) || sys.platform
+      const statusBar = sys.statusBarHeight || 20
+      // 小程序顶部导航栏（状态栏 + 自定义菜单按钮高度）估算
+      const bar = platform === 'android' ? 48 : 44
+      this.setData({ navBarTotalPx: statusBar + bar })
+    } catch (e) {
+      this.setData({ navBarTotalPx: 88 })
+    }
   },
 
   onChoose() {

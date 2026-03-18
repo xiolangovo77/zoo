@@ -1,7 +1,13 @@
-<navigation-bar title="多模态动物图鉴" back="{{false}}" color="black" background="#FFF"></navigation-bar>
-
 <view class="page">
-  <scroll-view class="body" scroll-y="{{true}}">
+  <navigation-bar
+    extClass="weui-navigation-bar--fixed-top"
+    title="多模态动物图鉴"
+    back="{{false}}"
+    color="black"
+    background="#FFF"
+  ></navigation-bar>
+  <view class="recognize-nav-placeholder" style="height: {{navBarTotalPx}}px;"></view>
+  <scroll-view class="body" scroll-y="{{true}}" type="list">
     <view class="container">
       <view class="hint">拍一拍，听听动物怎么介绍自己</view>
 
