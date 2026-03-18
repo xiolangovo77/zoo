@@ -8,6 +8,88 @@ Page({
     imageUrl: '',
     resultTitle: '',
     resultText: '',
+    resultNodes: '',
+  },
+
+  // 轻量 markdown 渲染（覆盖常见语法：标题、粗体、斜体、行内/块代码、列表、链接、换行）
+  // 输出 HTML 字符串，交给 <rich-text> 渲染
+  markdownToHtml(md) {
+    const s = md === null || typeof md === 'undefined' ? '' : String(md)
+    if (!s) return ''
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+
+    // 先整体转义，避免注入；后续仅插入我们生成的标签
+    let text = escapeHtml(s).replace(/\r\n/g, '\n')
+
+    // 代码块：```lang?\n...\n```
+    text = text.replace(/```[^\n]*\n([\s\S]*?)\n```/g, (_m, code) => {
+      return `<pre class="md-pre"><code class="md-code">${code}</code></pre>`
+    })
+
+    // 分段处理（保留 code block 生成的 html）
+    const blocks = text.split(/\n{2,}/)
+    const htmlBlocks = blocks.map((rawBlock) => {
+      const block = rawBlock.trim()
+      if (!block) return ''
+      if (block.startsWith('<pre')) return block
+
+      // 标题
+      const heading = block.match(/^(#{1,6})\s+(.+)$/)
+      if (heading) {
+        const level = heading[1].length
+        const content = this.inlineMdToHtml(heading[2])
+        return `<h${level} class="md-h md-h${level}">${content}</h${level}>`
+      }
+
+      // 无序列表（简单：同一块里多行以 -/* 开头）
+      const lines = block.split('\n')
+      const isUl = lines.every((l) => /^\s*[-*]\s+/.test(l))
+      if (isUl) {
+        const items = lines
+          .map((l) => l.replace(/^\s*[-*]\s+/, ''))
+          .map((item) => `<li class="md-li">${this.inlineMdToHtml(item)}</li>`)
+          .join('')
+        return `<ul class="md-ul">${items}</ul>`
+      }
+
+      // 普通段落（单换行变 <br/>）
+      const content = this.inlineMdToHtml(block).replace(/\n/g, '<br/>')
+      return `<p class="md-p">${content}</p>`
+    })
+
+    return htmlBlocks.filter(Boolean).join('')
+  },
+
+  inlineMdToHtml(text) {
+    let s = String(text || '')
+
+    // 链接 [text](url)
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, url) => {
+      // url 已被 escape 过，这里只做最基础的协议限制，避免 javascript:
+      const safeUrl = String(url).trim()
+      if (!/^https?:\/\//i.test(safeUrl)) return label
+      return `<a class="md-a" href="${safeUrl}">${label}</a>`
+    })
+
+    // 行内代码 `code`
+    s = s.replace(/`([^`]+)`/g, (_m, code) => `<code class="md-inline-code">${code}</code>`)
+
+    // 粗体 **text** / __text__
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>')
+
+    // 斜体 *text* / _text_（避免与粗体冲突，放在粗体后）
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*([^*]|$)/g, '$1<em>$2</em>$3')
+    s = s.replace(/(^|[^_])_([^_\n]+)_([^_]|$)/g, '$1<em>$2</em>$3')
+
+    return s
   },
 
   onChoose() {
@@ -75,9 +157,11 @@ Page({
         })
       })
       .then((text) => {
+        const resultText = String(text || '')
         this.setData({
           resultTitle: '识别结果',
-          resultText: String(text || ''),
+          resultText,
+          resultNodes: this.markdownToHtml(resultText),
         })
       })
       .catch((e) => {
@@ -89,7 +173,7 @@ Page({
   },
 
   onClear() {
-    this.setData({ localPath: '', imageUrl: '', resultTitle: '', resultText: '' })
+    this.setData({ localPath: '', imageUrl: '', resultTitle: '', resultText: '', resultNodes: '' })
   },
 
   goHome() {

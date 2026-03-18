@@ -58,7 +58,53 @@
   font-size: 28rpx;
   line-height: 1.65;
   color: #222;
-  white-space: pre-wrap;
+}
+
+/* markdown 渲染样式（rich-text 内部元素） */
+.result-text .md-p {
+  margin: 0 0 12rpx 0;
+}
+.result-text .md-h {
+  margin: 8rpx 0 10rpx 0;
+  font-weight: 800;
+  color: #111;
+}
+.result-text .md-h1 { font-size: 36rpx; }
+.result-text .md-h2 { font-size: 34rpx; }
+.result-text .md-h3 { font-size: 32rpx; }
+.result-text .md-h4 { font-size: 30rpx; }
+.result-text .md-h5 { font-size: 28rpx; }
+.result-text .md-h6 { font-size: 28rpx; }
+.result-text .md-ul {
+  margin: 0 0 12rpx 0;
+  padding-left: 34rpx;
+}
+.result-text .md-li {
+  margin: 6rpx 0;
+}
+.result-text .md-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 26rpx;
+  background: #f3f4f6;
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+}
+.result-text .md-pre {
+  margin: 10rpx 0 12rpx 0;
+  padding: 14rpx;
+  background: #0b1020;
+  color: #e6edf3;
+  border-radius: 14rpx;
+  overflow: scroll;
+}
+.result-text .md-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 24rpx;
+  white-space: pre;
+}
+.result-text .md-a {
+  color: #16c172;
+  text-decoration: underline;
 }
 .actions {
   margin-top: 18rpx;

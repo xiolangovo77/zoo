@@ -12,7 +12,7 @@
 
       <view class="result-card" wx:if="{{resultText}}">
         <view class="result-title">{{resultTitle}}</view>
-        <view class="result-text">{{resultText}}</view>
+        <rich-text class="result-text" nodes="{{resultNodes}}"></rich-text>
       </view>
 
       <view class="actions">
