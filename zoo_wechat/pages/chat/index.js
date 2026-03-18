@@ -15,6 +15,27 @@ Page({
     sending: false,
     scrollIntoView: '',
     listPaddingBottom: 0,
+    /** Skyline + 键盘：关闭 adjust-position 后用手动抬高输入区 */
+    keyboardHeight: 0,
+    bottomAreaBottomPx: 72,
+    navBarTotalPx: 88,
+  },
+
+  onLoad() {
+    this._keyboardListener = (res) => {
+      const h = Math.ceil((res && res.height) || 0)
+      if (h === (this.data.keyboardHeight || 0)) return
+      this.setData({ keyboardHeight: h }, () => this.updateBottomInset())
+    }
+    if (typeof wx !== 'undefined' && wx.onKeyboardHeightChange) {
+      wx.onKeyboardHeightChange(this._keyboardListener)
+    }
+  },
+
+  onUnload() {
+    if (this._keyboardListener && typeof wx !== 'undefined' && wx.offKeyboardHeightChange) {
+      wx.offKeyboardHeightChange(this._keyboardListener)
+    }
   },
 
   onShow() {
@@ -24,6 +45,16 @@ Page({
   },
 
   onReady() {
+    try {
+      const sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+      const dev = wx.getDeviceInfo ? wx.getDeviceInfo() : sys
+      const platform = (dev && dev.platform) || sys.platform
+      const statusBar = sys.statusBarHeight || 20
+      const bar = platform === 'android' ? 48 : 44
+      this.setData({ navBarTotalPx: statusBar + bar })
+    } catch (e) {
+      this.setData({ navBarTotalPx: 88 })
+    }
     this.updateBottomInset()
   },
 
@@ -62,8 +93,22 @@ Page({
     q.exec((res) => {
       const bottomAreaRect = res && res[0]
       const bottomNavRect = res && res[1]
-      const pad = Math.ceil(((bottomAreaRect && bottomAreaRect.height) || 0) + ((bottomNavRect && bottomNavRect.height) || 0) + 16)
-      if (pad && pad !== this.data.listPaddingBottom) this.setData({ listPaddingBottom: pad })
+      const bottomNavH = Math.ceil((bottomNavRect && bottomNavRect.height) || 56)
+      const bottomAreaH = Math.ceil((bottomAreaRect && bottomAreaRect.height) || 72)
+      const kb = this.data.keyboardHeight || 0
+      // 键盘弹出时底部 Tab 被键盘盖住，不能再 + bottomNavH，否则会多出一大块空白
+      const bottomPx = kb > 0 ? kb : bottomNavH
+      const pad =
+        kb > 0 ? bottomAreaH + kb + 16 : bottomAreaH + bottomNavH + 16
+      this.setData(
+        {
+          bottomAreaBottomPx: bottomPx,
+          listPaddingBottom: pad,
+        },
+        () => {
+          if (kb > 0) this.scrollToBottom()
+        }
+      )
     })
   },
 

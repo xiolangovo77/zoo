@@ -1,5 +1,12 @@
 <view class="page">
-  <navigation-bar title="智能伴游" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+  <navigation-bar
+    extClass="weui-navigation-bar--fixed-top"
+    title="智能伴游"
+    back="{{false}}"
+    color="black"
+    background="#FFF"
+  ></navigation-bar>
+  <view class="chat-nav-placeholder" style="height: {{navBarTotalPx}}px;"></view>
 
   <scroll-view
     class="chat-list"
@@ -22,7 +29,7 @@
     <view id="chat-bottom" class="chat-bottom"></view>
   </scroll-view>
 
-  <view class="bottom-area">
+  <view class="bottom-area" style="bottom: {{bottomAreaBottomPx}}px;">
     <view class="input-bar">
       <input
         class="ipt"
@@ -31,6 +38,7 @@
         bindinput="onInput"
         confirm-type="send"
         bindconfirm="onSend"
+        adjust-position="{{false}}"
       />
       <button class="send" size="mini" type="primary" bindtap="onSend" disabled="{{!input || sending}}">发送</button>
     </view>

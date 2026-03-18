@@ -13,6 +13,18 @@
   flex: none;
 }
 
+/* 固定在顶部：样式必须写在组件内，页面 wxss 无法作用到自定义组件根节点 */
+.weui-navigation-bar.weui-navigation-bar--fixed-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+}
+
 .weui-navigation-bar__inner {
   position: relative;
   top: 0;
