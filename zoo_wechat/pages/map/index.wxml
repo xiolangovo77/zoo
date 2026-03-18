@@ -1,9 +1,10 @@
-<navigation-bar title="园区地图" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<navigation-bar extClass="nav-fixed" title="园区地图" back="{{true}}" color="black" background="#FFF"></navigation-bar>
 
 <view class="page">
-  <view class="map-wrap">
+  <view class="map-wrap" style="top: {{navBarHeight}}px;">
     <map
       class="map"
+      id="zooMap"
       latitude="{{latitude}}"
       longitude="{{longitude}}"
       scale="{{scale}}"
@@ -12,19 +13,33 @@
       bindmarkertap="onMarkerTap"
       bindtap="onMapTap"
     />
-    <view wx:if="{{loading}}" class="map-mask">加载中...</view>
-    <view wx:elif="{{errMsg}}" class="map-mask">{{errMsg}}</view>
-  </view>
 
+    <!-- 搜索栏覆盖在地图顶部 -->
+    <cover-view class="search-overlay">
+      <cover-view class="search-row-inner">
+        <input
+          class="search-input"
+          placeholder="搜索园区区域"
+          value="{{searchKeyword}}"
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+        <cover-view wx:if="{{searchKeyword}}" class="search-clear" bindtap="onSearchClear">×</cover-view>
+      </cover-view>
+    </cover-view>
 
-  <view class="tips tips-dev">
-  </view>
-
-  <view wx:if="{{zoneList.length > 0}}" class="zone-list">
-    <view class="list-title">园区区域</view>
-    <view class="zone-item" wx:for="{{zoneList}}" wx:key="id">
-      <text class="zone-name">{{item.zoneName || '未命名'}}</text>
-      <text class="zone-coord">经度 {{item.longitude}} · 纬度 {{item.latitude}}</text>
-    </view>
+    <!-- 候选列表覆盖在地图上 -->
+    <cover-view wx:if="{{showSuggest && filteredZones.length > 0}}" class="suggest-cover">
+      <cover-view
+        class="suggest-cover-item"
+        wx:for="{{filteredZones}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onSelectZone"
+      >
+        <cover-view class="suggest-cover-name">{{item.zoneName || '未命名'}}</cover-view>
+      </cover-view>
+    </cover-view>
   </view>
 </view>
